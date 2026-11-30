@@ -513,5 +513,75 @@ window.BASE_DE_DATOS_DIPLOMAS = {
     "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-09-kevin-simbana.png",
     "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 12 de noviembre de 2026",
     "fechaFin": "2026-11-12"
+  },
+  "carlos-francisco-reyna-cota": {
+    "id": "productividad-automatizacion-ia-2026-11-23-carlos-francisco-reyna-cota",
+    "nombre": "Carlos Francisco Reyna Cota",
+    "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-23-carlos-francisco-reyna-cota.png",
+    "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 26 de noviembre de 2026",
+    "fechaFin": "2026-11-26"
+  },
+  "edison-salinas": {
+    "id": "productividad-automatizacion-ia-2026-11-23-edison-salinas",
+    "nombre": "Edison Salinas",
+    "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-23-edison-salinas.png",
+    "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 26 de noviembre de 2026",
+    "fechaFin": "2026-11-26"
+  },
+  "edna-fernanda-sanchez-cabrera": {
+    "id": "productividad-automatizacion-ia-2026-11-23-edna-fernanda-sanchez-cabrera",
+    "nombre": "Edna Fernanda Sanchez Cabrera",
+    "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-23-edna-fernanda-sanchez-cabrera.png",
+    "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 26 de noviembre de 2026",
+    "fechaFin": "2026-11-26"
+  },
+  "gandhy-rivera-yepes": {
+    "id": "productividad-automatizacion-ia-2026-11-23-gandhy-rivera-yepes",
+    "nombre": "Gandhy Rivera Yepes",
+    "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-23-gandhy-rivera-yepes.png",
+    "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 26 de noviembre de 2026",
+    "fechaFin": "2026-11-26"
+  },
+  "joel-ramirez": {
+    "id": "productividad-automatizacion-ia-2026-11-23-joel-ramirez",
+    "nombre": "Joel Ramirez",
+    "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-23-joel-ramirez.png",
+    "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 26 de noviembre de 2026",
+    "fechaFin": "2026-11-26"
+  },
+  "jorge-meza-martinez": {
+    "id": "productividad-automatizacion-ia-2026-11-23-jorge-meza-martinez",
+    "nombre": "Jorge Meza Martínez",
+    "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-23-jorge-meza-martinez.png",
+    "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 26 de noviembre de 2026",
+    "fechaFin": "2026-11-26"
+  },
+  "jorge-suquisupa": {
+    "id": "productividad-automatizacion-ia-2026-11-23-jorge-suquisupa",
+    "nombre": "Jorge Suquisupa",
+    "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-23-jorge-suquisupa.png",
+    "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 26 de noviembre de 2026",
+    "fechaFin": "2026-11-26"
+  },
+  "jose-ivan-ortiz": {
+    "id": "productividad-automatizacion-ia-2026-11-23-jose-ivan-ortiz",
+    "nombre": "Jose Ivan Ortiz",
+    "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-23-jose-ivan-ortiz.png",
+    "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 26 de noviembre de 2026",
+    "fechaFin": "2026-11-26"
+  },
+  "rodrigo-jesus-ojeda-rodriguez": {
+    "id": "productividad-automatizacion-ia-2026-11-23-rodrigo-jesus-ojeda-rodriguez",
+    "nombre": "Rodrigo Jesús Ojeda Rodríguez",
+    "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-23-rodrigo-jesus-ojeda-rodriguez.png",
+    "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 26 de noviembre de 2026",
+    "fechaFin": "2026-11-26"
+  },
+  "veronica-ramirez-holguin": {
+    "id": "productividad-automatizacion-ia-2026-11-23-veronica-ramirez-holguin",
+    "nombre": "Verónica Ramirez Holguín",
+    "url": "/fotos/diplomas/certificado-productividad-automatizacion-ia-2026-11-23-veronica-ramirez-holguin.png",
+    "curso": "Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · Finalizado el 26 de noviembre de 2026",
+    "fechaFin": "2026-11-26"
   }
 };
