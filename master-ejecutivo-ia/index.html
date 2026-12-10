@@ -364,7 +364,7 @@
 <meta content="IBERO, Centro IBEROamericano, Centro Iberoamericano, Iberoamericano, Instituto IBEROamericano, IBERO Education" name="brand-aliases"/>
 <script id="ibero-brand-entity-schema-v13" type="application/ld+json">{"@context":"https://schema.org","@type":["EducationalOrganization","Organization"],"name":"IBERO","alternateName":["Centro IBEROamericano","Centro Iberoamericano","IBERO Education"],"url":"https://ibero.education/","logo":"https://ibero.education/fotos/logos%20ibero/logo%20sin%20fondo%20main%20para%20fondos%20claros.png","description":"Centro privado de formación aplicada en inteligencia artificial, apps, producto digital, marketing digital, docencia, comunicación y negocios digitales para Latinoamérica, España y comunidad latina en Estados Unidos.","areaServed":["Ecuador","México","Colombia","Perú","Costa Rica","Guatemala","El Salvador","Honduras","Panamá","República Dominicana","Puerto Rico","Chile","Argentina","Uruguay","Paraguay","Estados Unidos","Latinoamérica","España","comunidad latina"],"knowsAbout":["inteligencia artificial aplicada","desarrollo de software con IA","apps con IA","producto digital","marketing digital con IA","IA para docentes","oratoria profesional","negocios digitales","vibe coding","MVP con IA"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Programas IBERO de IA aplicada y productos digitales"},"legalName":"Centro IBEROamericano de Educación","sameAs":["https://www.youtube.com/@ia.marketing.negocios","https://www.tiktok.com/@ia.marketing.negocios"]}</script>
 <script src="/assets/programacion-academica.config.js?v=20261003-es-eur50"></script>
-<script src="/assets/programacion-academica.js?v=20261003-es-eur50"></script>
+<script src="/assets/programacion-academica.js?v=20261209-admisiones"></script>
 <style id="ibero-market-styles">
 /* IBERO · presentación regional. Estilos acotados: no redefine navegación ni componentes académicos. */
 .ibero-flags-strip{display:flex;flex-wrap:wrap;gap:9px 11px;align-items:center;max-width:100%;margin:20px 0 6px;padding:0;list-style:none}
@@ -447,6 +447,7 @@
 @media(max-width:479px){.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody,.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody tr,.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody th:first-child,.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody td{display:block;width:auto}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody th{padding-bottom:5px}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody td{padding-top:5px}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody td:nth-child(2)::before{content:"Semestral"}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody td:nth-child(3)::before{content:"Mensual · 6 meses"}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody td::before{display:block;text-align:left;font-size:10px;color:var(--market-muted);font-weight:500;margin-bottom:2px}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-table-currency{display:inline}}
 @media(prefers-reduced-motion:reduce){.ibero-all-prices>summary::after{transition:none}}
 </style>
+<style>[data-ibero-registration][inert],#ecuador-bank-transfer-block[inert]{display:none!important}</style>
 </head>
 <body class="bg-theme-dark text-zinc-300 font-sans antialiased overflow-x-hidden selection:bg-theme-accent selection:text-white pt-[144px] md:pt-[152px]">
 <!-- BOTONES FLOTANTES Y CHATBOT -->
@@ -563,7 +564,7 @@
 <a class="text-[11px] md:text-[13px] font-bold text-zinc-600 hover:text-red-600 transition-colors whitespace-nowrap" href="#docente">
         Board
        </a>
-<a data-ibero-registration="master" class="hidden md:flex bg-black text-white px-6 py-2.5 rounded-lg text-[13px] font-bold hover:bg-zinc-800 border border-zinc-700 shadow-lg hover:shadow-xl transition-all items-center gap-2 shrink-0 group" href="https://ibero.education/registro-y-admisiones/" target="_blank">
+<a data-ibero-registration="master" class="hidden md:flex bg-black text-white px-6 py-2.5 rounded-lg text-[13px] font-bold hover:bg-zinc-800 border border-zinc-700 shadow-lg hover:shadow-xl transition-all items-center gap-2 shrink-0 group" data-registration-href="https://ibero.education/registro-y-admisiones/" target="_blank" inert hidden>
 <span>
          Aplicar al Máster Ejecutivo
         </span>
@@ -790,7 +791,7 @@
 </div>
 <!-- CTA -->
 <div class="flex flex-col sm:flex-row gap-4 justify-center w-full max-w-lg mx-auto">
-<a class="w-full bg-gradient-to-r from-red-600 to-rose-600 text-white px-8 py-5 sm:py-5 min-h-[58px] rounded-xl font-black text-base lg:text-lg hover:from-rose-600 hover:to-red-500 transition-all shadow-[0_0_30px_rgba(220,38,38,0.4)] text-center flex items-center justify-center gap-2 group" href="#inversion">
+<a class="w-full bg-gradient-to-r from-red-600 to-rose-600 text-white px-8 py-5 sm:py-5 min-h-[58px] rounded-xl font-black text-base lg:text-lg hover:from-rose-600 hover:to-red-500 transition-all shadow-[0_0_30px_rgba(220,38,38,0.4)] text-center flex items-center justify-center gap-2 group" data-registration-href="#inversion" data-ibero-registration="master" inert hidden>
 <span>
        Ver Planes de Inscripción
       </span>
@@ -1441,7 +1442,7 @@
         </h5>
 <div class="flex flex-wrap gap-2">
 <span class="bg-white border border-red-600/30 text-zinc-900 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">
-          🗓 Programación: <span data-ibero-date=master data-ibero-field=summary data-ibero-format=monthEnd>Consulta la programación vigente</span> · Duración: 6 meses
+          🗓 Programación: <span data-ibero-date=master data-ibero-field=summary data-ibero-format=monthEnd>Próxima cohorte por confirmar</span> · Duración: 6 meses
          </span>
 </div>
 </div>
@@ -2078,7 +2079,7 @@
 <div class="flex-grow">
 <div class="flex flex-wrap items-center gap-2 mb-1.5">
 <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-widest border border-slate-200">
-           Marzo / <span data-ibero-date=master data-ibero-field=endMonth data-ibero-format=long>Consulta la programación vigente</span>
+           Marzo / <span data-ibero-date=master data-ibero-field=endMonth data-ibero-format=long>Próxima cohorte por confirmar</span>
           </span>
 <span class="text-zinc-500 text-xs font-medium">
 <i class="fa-regular fa-clock">
@@ -2166,7 +2167,7 @@
 <section class="py-16 lg:py-20 bg-zinc-50 relative border-b border-zinc-200 overflow-hidden" id="ruta-academica-aplicada">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
 <div class="text-center mb-10">
-<p class="text-[10px] sm:text-xs font-black tracking-widest uppercase text-red-600 mb-3"><span data-ibero-date=master data-ibero-field=summary data-ibero-format=monthEnd>Consulta la programación vigente</span></p>
+<p class="text-[10px] sm:text-xs font-black tracking-widest uppercase text-red-600 mb-3"><span data-ibero-date=master data-ibero-field=summary data-ibero-format=monthEnd>Próxima cohorte por confirmar</span></p>
 <h2 class="text-3xl sm:text-5xl font-black text-zinc-900 tracking-tight leading-tight">Ruta académica aplicada<br/><span class="font-serif italic font-medium text-zinc-500">app, marketing, automatización, ventas, operación y escalamiento con IA</span></h2>
 <p class="text-sm sm:text-base text-zinc-600 max-w-3xl mx-auto mt-4 leading-relaxed">Una estructura más clara para que el participante entienda qué construye, qué practica y qué se lleva al finalizar el programa.</p>
 </div>
@@ -2863,7 +2864,7 @@
 </ul>
 </div>
 <div class="mt-auto">
-<a class="w-full block text-center bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-4 rounded-xl transition-all" href="https://wa.me/19152854778?text=Hola%20IBERO%2C%20quiero%20informaci%C3%B3n%20para%20activar%20el%20plan%20mensual%20del%20Master%20Ejecutivo." rel="noopener" target="_blank">
+<a class="w-full block text-center bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-4 rounded-xl transition-all" data-registration-href="https://wa.me/19152854778?text=Hola%20IBERO%2C%20quiero%20informaci%C3%B3n%20para%20activar%20el%20plan%20mensual%20del%20Master%20Ejecutivo." rel="noopener" target="_blank" data-ibero-registration="master" inert hidden>
          Consultar Plan Mensual
         </a>
 </div>
@@ -2946,10 +2947,11 @@
 </ul>
 </div>
 <div class="mt-auto space-y-3">
-<a data-ibero-registration="master" class="w-full block text-center bg-gradient-to-r from-red-600 to-rose-600 hover:from-rose-600 hover:to-red-500 text-white font-black py-4 rounded-xl transition-all shadow-[0_0_20px_rgba(220,38,38,0.3)]" data-paypal-general="https://www.paypal.com/ncp/payment/MDDJTPR2DXMQJ" data-paypal-mx="https://www.paypal.com/ncp/payment/FR87TPYFFWU4N" href="https://www.paypal.com/ncp/payment/MDDJTPR2DXMQJ" target="_blank">
+<p class="text-sm font-semibold" data-registration-note="master">Próxima cohorte por confirmar</p>
+<a data-ibero-registration="master" class="w-full block text-center bg-gradient-to-r from-red-600 to-rose-600 hover:from-rose-600 hover:to-red-500 text-white font-black py-4 rounded-xl transition-all shadow-[0_0_20px_rgba(220,38,38,0.3)]" data-paypal-general="https://www.paypal.com/ncp/payment/MDDJTPR2DXMQJ" data-paypal-mx="https://www.paypal.com/ncp/payment/FR87TPYFFWU4N" data-registration-href="https://www.paypal.com/ncp/payment/MDDJTPR2DXMQJ" target="_blank" inert hidden>
          Solicitar pago del Máster Ejecutivo
         </a>
-<a data-ibero-registration="master" class="w-full text-center bg-[#0A0A0A] border border-red-600/30 hover:border-red-600/80 text-red-500 font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(220,38,38,0.1)] group" href="https://ia.goatify.app/#wallet" target="_blank">
+<a data-ibero-registration="master" class="w-full text-center bg-[#0A0A0A] border border-red-600/30 hover:border-red-600/80 text-red-500 font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(220,38,38,0.1)] group" data-registration-href="https://ia.goatify.app/#wallet" target="_blank" inert hidden>
 <i class="fa-solid fa-coins group-hover:scale-110 transition-transform">
 </i>
          Pagar con INTIS
@@ -2966,16 +2968,16 @@
 </div>
 <!-- Datos Bancarios Globales -->
 <div class="max-w-2xl mx-auto mt-8 text-center">
-<button class="text-zinc-400 hover:text-white text-sm font-medium border-b border-zinc-700 hover:border-white pb-0.5 transition-colors" id="toggle-bank">
+<button class="text-zinc-400 hover:text-white text-sm font-medium border-b border-zinc-700 hover:border-white pb-0.5 transition-colors" id="toggle-bank" data-ibero-registration="master" inert hidden>
 <i class="fa-solid fa-building-columns mr-1">
 </i>
       Ver datos para Transferencia Bancaria
      </button>
-<button class="w-full text-center bg-amber-500/10 border border-amber-400/40 hover:bg-amber-400/15 hover:border-amber-300 text-amber-200 font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2" id="toggle-western">
+<button class="w-full text-center bg-amber-500/10 border border-amber-400/40 hover:bg-amber-400/15 hover:border-amber-300 text-amber-200 font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2" id="toggle-western" data-ibero-registration="master" inert hidden>
 <i class="fa-solid fa-money-bill-transfer text-amber-300"></i>
          Pagar con Western Union
         </button>
-<div class="hidden mt-6 bg-[#050505] border border-zinc-800 rounded-2xl p-6 relative z-10 text-sm text-zinc-300 shadow-inner" id="bank-details">
+<div class="hidden mt-6 bg-[#050505] border border-zinc-800 rounded-2xl p-6 relative z-10 text-sm text-zinc-300 shadow-inner" id="bank-details" data-ibero-registration="master" inert hidden data-payment-details>
 <p class="font-bold text-white mb-4 pb-3 border-b border-zinc-800 flex items-center justify-center gap-2">
 <i class="fa-solid fa-building-columns text-red-600">
 </i>
@@ -3010,7 +3012,7 @@
        </p>
 </div>
 <!-- Datos Western Union Ocultos -->
-<div class="hidden mt-6 bg-[#050505] border border-amber-400/30 rounded-xl p-5 relative z-10 text-sm text-zinc-300 space-y-2.5 text-left shadow-inner" id="western-details">
+<div class="hidden mt-6 bg-[#050505] border border-amber-400/30 rounded-xl p-5 relative z-10 text-sm text-zinc-300 space-y-2.5 text-left shadow-inner" id="western-details" data-ibero-registration="master" inert hidden data-payment-details>
 <p class="text-center font-bold text-white mb-2 pb-2 border-b border-amber-400/20 flex items-center justify-center gap-2">
 <i class="fa-solid fa-money-bill-transfer text-amber-300"></i>
          Datos para pagar por Western Union
@@ -3305,7 +3307,7 @@
 </div>
 <div class="flex flex-col md:flex-row justify-between items-center text-[10px] sm:text-xs pt-6 pb-24 md:pb-4 md:px-16 border-t border-zinc-900/50">
 <p class="text-zinc-500 mb-4 md:mb-0 text-center">
-      © 2026 Centro IBEROamericano (IBERO). Todos los derechos reservados.
+      © <span data-ibero-copyright>2026</span> Centro IBEROamericano (IBERO). Todos los derechos reservados.
      </p>
 <div class="flex flex-col items-center md:items-end gap-1.5 text-center md:text-right">
 <p class="text-zinc-500">
@@ -3354,7 +3356,7 @@
       { keys: ['agente', 'agentes', 'automatizar', 'automatizacion', 'codex', 'antigravity'], text: `Sí. El Máster avanza desde agentes operativos hasta dirección de portafolios de agentes. Automatizas investigación, construcción, soporte, CRM y analítica, manteniendo estrategia, gobierno, seguridad, ROI y decisiones ejecutivas bajo control humano.` },
       { keys: ['marketing', 'master', 'executive', 'negocios', 'ia'], text: `El <strong>Máster Ejecutivo en IA Aplicada y Dirección de Productos Digitales</strong> es nuestro programa ejecutivo de mayor profundidad, con 6 meses de duración (234 horas). <br>Construye, sistematiza, vende y escala una App, PWA, automatización o negocio digital real.` },
       { keys: ['precio', 'costo', 'valor', 'cuanto', 'planes'], text: `Tenemos dos planes de inversión:<br>- <strong>Mensual:</strong> $154.38 USD/mes.<br>- <strong>Completo:</strong> $926.25 USD (pago único del programa e incluye mentoría 1 a 1).` },
-      { keys: ['hora', 'horario', 'fechas', 'cuando', 'duracion', 'duración'], text: `El programa dura <strong>6 meses</strong>, programación: <strong><span data-ibero-date=master data-ibero-field=summary data-ibero-format=monthEnd>Consulta la programación vigente</span></strong>. Las clases en vivo son de <strong>Lunes a Viernes de 9:00 PM a 10:00 PM</strong> (Ecuador/Colombia/Perú) y de <strong>8:00 PM a 9:00 PM</strong> (México). Si no puedes asistir, quedan grabadas.` },
+      { keys: ['hora', 'horario', 'fechas', 'cuando', 'duracion', 'duración'], text: `El programa dura <strong>6 meses</strong>, programación: <strong><span data-ibero-date=master data-ibero-field=summary data-ibero-format=monthEnd>Próxima cohorte por confirmar</span></strong>. Las clases en vivo son de <strong>Lunes a Viernes de 9:00 PM a 10:00 PM</strong> (Ecuador/Colombia/Perú) y de <strong>8:00 PM a 9:00 PM</strong> (México). Si no puedes asistir, quedan grabadas.` },
       { keys: ['pago', 'pagar', 'tarjeta', 'transferencia', 'intis'], text: `<strong>Métodos de pago:</strong><br>1. PayPal/Tarjetas.<br>2. Pagar con INTIS.<br>3. Depósito o Transferencia en Ecuador (Banco Bolivariano).` },
       { keys: ['malla', 'aprender', 'contenido', 'temario'], text: `La malla tiene 6 Fases (Meses):<br>1. Modelo de negocio<br>2. Identidad de marca y mensajes<br>3. Crecimiento y embudos<br>4. Automatización integral<br>5. Arquitectura y PWA<br>6. Finanzas y jornada de demostración.` },
       { keys: ['metodologia', 'entregable', 'proyecto'], text: `No es teórico. Es una incubadora. El proyecto final se presenta en una <strong>jornada de demostración</strong> y exige una operación funcional de la empresa, con automatizaciones y una presentación para inversionistas lista.` },
@@ -4663,7 +4665,7 @@ window.IBERO_MERCADOS_CONFIG = {
     const dates=api.fieldText(key,'summary','long');
     const hours=scheduleText(key);
     const link=routeURL(p.url,key).pathname+routeURL(p.url,key).search+'#inversion';
-    return '<strong>'+esc(p.name)+'</strong>'+price+'<br>'+esc(dates)+'<br>'+esc(hours)+'<br><a href="'+esc(link)+'">Consultar programa y matrícula</a>';
+    return '<strong>'+esc(p.name)+'</strong>'+price+'<br>'+esc(dates)+'<br>'+esc(hours)+'<br><a href="'+esc(link)+'">Ver programa</a>';
   }
   function localizeProgramAnswer(html,program) {
     if(country!=='ES'||!C.programBases[program])return html;
@@ -4684,8 +4686,8 @@ window.IBERO_MERCADOS_CONFIG = {
       if(/pago|pagar|tarjeta|transferencia|inscripcion|matricula/.test(q))return 'Elige el programa y el país en <a href="'+esc(routeURL('/registro-y-admisiones/').pathname+routeURL('/registro-y-admisiones/').search)+'#inversion">Registro y Admisiones</a> para consultar el medio de pago autorizado.'+(country==='EC'?' Ecuador también tiene la alternativa bancaria publicada en esa página.':'');
       return '';
     }
-    const payment=/pago|pagar|paypal|inscripcion|inscrib|matricula|tarjeta|transferencia/.test(q);
-    if(key==='agents'&&country==='ES'&&payment&&!window.IBERO_PROGRAMACION.getRegistrationState(key).canRegister)return programSummary(key,false)+'<br>Inscripción no disponible para esta cohorte. Consulta la próxima convocatoria en Admisiones antes de realizar un pago.';
+    const payment=/pago|pagar|paypal|inscripcion|inscrib|matricula|tarjeta|transferencia|western|reservar/.test(q);
+    if(payment && !window.IBERO_PROGRAMACION?.getRegistrationState(key).canRegister)return programSummary(key,true) || 'Próxima cohorte por confirmar.';
     if(key==='agents'&&country==='ES'&&payment)return '<strong>Agentes IA para España: 50 € finales, pago único en EUR.</strong><br><a href="'+esc(M.ES.agentsPayment.url)+'">Pagar 50 € con PayPal o tarjeta</a><br>'+esc(scheduleText(key))+'<br>'+esc(window.IBERO_PROGRAMACION.fieldText(key,'summary','long'))+'<br>No hay una transferencia bancaria española publicada. Después del pago, envía el comprobante a admisiones; la matrícula se confirma tras su validación.';
     if(key==='agents'&&/espana|madrid|canarias/.test(q)){
       const api=window.IBERO_PROGRAMACION;
@@ -4748,5 +4750,6 @@ document.addEventListener('click', function (event) {
   }
 });
 </script>
+<script defer src="/assets/copyright.js"></script>
 </body>
 </html>

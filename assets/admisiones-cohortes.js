@@ -52,7 +52,23 @@
     const button=card.querySelector('[data-admission-action]');
     if(button && button.dataset.label!==action){button.textContent=action+' ↗';button.dataset.label=action;}
   }
-  function refresh(){document.querySelectorAll(SELECTOR).forEach(updateCard);}
+  function refreshBankTransfer(){
+    const block=document.getElementById('ecuador-bank-transfer-block');
+    if(!block)return;
+    const api=window.IBERO_PROGRAMACION;
+    const params=new URLSearchParams(location.search);
+    const program=params.get('programa')||params.get('program');
+    const cohort=params.get('cohorte');
+    const eligible=api && api.selectedMarket()==='EC' ? api.getProgramKeys().filter(key=>{
+      if(program && program!==key && api.programFromValue(program)!==key)return false;
+      return api.getRegistrationState(key,cohort||undefined).canRegister;
+    }) : [];
+    block.hidden=eligible.length===0;
+    block.toggleAttribute('inert',block.hidden);
+    const label=block.querySelector('[data-transfer-programs]');
+    setText(label,eligible.map(key=>api.getProgram(key).name).join(' · '));
+  }
+  function refresh(){document.querySelectorAll(SELECTOR).forEach(updateCard);refreshBankTransfer();}
   function boot(){
     refresh();
     window.addEventListener('ibero:pais-actualizado',refresh);

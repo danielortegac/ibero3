@@ -372,7 +372,7 @@
       const info=window.IBERO_MERCADOS.priceInfo(key,Number(value.price),'ES');
       if(Number.isFinite(info.value)){out.price=info.value;out.priceCurrency='EUR';out.url=key==='agents'?'https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q':window.IBERO_MERCADOS.consultationLink(key,Number(value.price));}
     }
-    if(type.includes('Course') && key==='agents' && isRegistrationPending(getDisplayedCohort(key,reference),reference)){
+    if(type.includes('Course') && key && !getRegistrationState(key,undefined,reference).canRegister){
       delete out.offers;
     }
     if (type.includes('Course') && key && programs[key]) {
@@ -462,11 +462,33 @@
       const dot=el.querySelector('[data-ibero-commercial-dot]');
       if(dot) dot.hidden=!open;
     });
+    // Older answers in the program assistant can insert a payment link after the page has loaded.
+    findWithin(root,'.chat-msg-bot a[href]:not([data-ibero-registration])').forEach(link=>{
+      const href=link.getAttribute('href');
+      if(!link.dataset.paypalGeneral && !/^https:\/\/www\.paypal\.com\/ncp\//.test(href) &&
+         !(href==='#inversion' && /asegurar|inscrib|reservar|pagar/i.test(link.textContent)))return;
+      const key=pageProgramKey();
+      if(!key)return;
+      link.dataset.iberoRegistration=key;
+      link.dataset.registrationHref=href;
+    });
     findWithin(root,'[data-ibero-registration]').forEach(el=>{
       const key=el.getAttribute('data-ibero-registration');
       const registration=getRegistrationState(key);
       const open=registration.canRegister&&el.dataset.iberoEsPaymentHidden!=='true';
       if(key==='agents') el.setAttribute('data-ibero-registration-cohort',registration.cohort?.id || '');
+      el.toggleAttribute('inert',!open);
+      if(el.matches('a[data-registration-href]')) {
+        if(!open) el.removeAttribute('href');
+        else if(!el.hasAttribute('href')) {
+          const markets=window.IBERO_MERCADOS;
+          const target=el.dataset.paypalGeneral && markets
+            ? markets.paymentLink(el.dataset.paypalGeneral,el.dataset.paypalMx,selectedMarket())
+            : el.dataset.registrationHref;
+          el.setAttribute('href',target);
+        }
+      }
+      if(!open && el.hasAttribute('data-payment-details'))el.classList.add('hidden');
       el.hidden=!open;
       // `hidden` can lose the cascade against utility display classes such as `flex`.
       // Force the commercial CTA off when there is no confirmed public cohort.
@@ -475,6 +497,11 @@
       el.setAttribute('aria-hidden',open?'false':'true');
       if(!open) el.setAttribute('tabindex','-1');
       else if(el.getAttribute('tabindex')==='-1') el.removeAttribute('tabindex');
+    });
+    findWithin(root,'[data-registration-note]').forEach(el=>{
+      const state=getRegistrationState(el.dataset.registrationNote);
+      el.hidden=state.canRegister;
+      if(!state.canRegister && el.textContent!==state.label)el.textContent=state.label;
     });
     findWithin(root,'[data-ibero-agents-admission]').forEach(el=>{
       const registration=getRegistrationState('agents');

@@ -229,7 +229,7 @@
       "slug": "espana",
       "url": "https://ibero.education/espana/",
       "category": "País",
-      "description": "España: cohortes separadas de Agentes IA del 19–22 de octubre y 9–12 de noviembre de 2026; 19:00–21:00 Europe/Madrid (18:00–20:00 Atlantic/Canary). EUR 50 como precio final de Agentes IA en España. Pago único en EUR: https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q. Otros programas conservan su precio internacional en USD."
+      "description": "Próxima cohorte por confirmar. Ediciones anteriores de España del 19–22 de octubre y 9–12 de noviembre de 2026; 19:00–21:00 Europe/Madrid (18:00–20:00 Atlantic/Canary). EUR 50 como precio final de Agentes IA en España. Enlace de pago en EUR reservado para una convocatoria abierta: https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q. Otros programas conservan su precio internacional en USD."
     },
     {
       "title": "Cursos de Inteligencia Artificial en Estados Unidos",
@@ -796,7 +796,7 @@
       "name": "Certificación en Marketing Digital con IA y Agentes",
       "commercial": "Certificación en Marketing Digital con IA y Agentes",
       "url": "/marketing-digital-con-ia/",
-      "date": "Consultar la programación vigente en el calendario académico",
+      "date": "Próxima cohorte por confirmar",
       "hours": "12 horas académicas",
       "schedule": "7:00 PM–9:00 PM EC/CO/PE · 6:00 PM–8:00 PM MX",
       "prices": {
@@ -813,7 +813,7 @@
       "name": "Certificación en Productividad y Automatización de Procesos con IA",
       "commercial": "Certificación en Productividad y Automatización de Procesos con IA",
       "url": "/productividad-automatizacion-procesos-ia/",
-      "date": "19 al 22 de octubre de 2026; consultar la programación vigente en el calendario académico",
+      "date": "18 al 21 de enero de 2027; consultar la programación vigente en el calendario académico",
       "hours": "12 horas académicas: 8 sincrónicas y 4 asincrónicas",
       "schedule": "7:00 PM–9:00 PM EC/CO/PE · 6:00 PM–8:00 PM MX",
       "prices": {
@@ -900,7 +900,7 @@
       "name": "Certificación en Creación de Cursos Online y Academias Digitales",
       "commercial": "Certificación en Creación de Cursos Online y Academias Digitales",
       "url": "/crea-tu-academia/",
-      "date": "Consultar la programación vigente en el calendario académico",
+      "date": "Próxima cohorte por confirmar",
       "hours": "12 horas académicas",
       "schedule": "7:00 PM–9:00 PM EC/CO/PE · 6:00 PM–8:00 PM MX",
       "prices": {
@@ -917,7 +917,7 @@
       "name": "Certificación en Comunicación Efectiva y Hablar en Público",
       "commercial": "Certificación en Comunicación Efectiva y Hablar en Público",
       "url": "/comunicacion-efectiva/",
-      "date": "Consultar la programación vigente en el calendario académico",
+      "date": "Próxima cohorte por confirmar",
       "hours": "4 horas intensivas",
       "schedule": "9:00 AM–1:00 PM EC",
       "prices": {
@@ -931,7 +931,7 @@
       "name": "Diplomado en Desarrollo de Aplicaciones y Gestión de Productos Digitales con IA",
       "commercial": "Diplomado en Desarrollo de Aplicaciones y Gestión de Productos Digitales con IA",
       "url": "/diplomado-ia-negocios-marketing/",
-      "date": "Consultar la programación vigente en el calendario académico",
+      "date": "Próxima cohorte por confirmar",
       "hours": "60 horas académicas",
       "schedule": "Lun–Jue · 7:00 PM–9:00 PM EC/CO/PE · 6:00 PM–8:00 PM MX",
       "prices": {
@@ -948,7 +948,7 @@
       "name": "Máster Ejecutivo en IA Aplicada y Dirección de Productos Digitales",
       "commercial": "Máster Ejecutivo en IA Aplicada y Dirección de Productos Digitales",
       "url": "/master-ejecutivo-ia/",
-      "date": "Consultar la programación vigente en el calendario académico",
+      "date": "Próxima cohorte por confirmar",
       "hours": "234 horas académicas",
       "schedule": "Lun–Vie · 9:00 PM–10:00 PM EC/CO/PE · 8:00 PM–9:00 PM MX",
       "prices": {
@@ -965,7 +965,7 @@
       "name": "Certificación en IA para Administradores y Gerentes",
       "commercial": "Certificación en IA para Administradores y Gerentes",
       "url": "/ia-para-gerencia-y-administracion/",
-      "date": "Consultar la programación vigente en el calendario académico",
+      "date": "Próxima cohorte por confirmar",
       "hours": "12 horas académicas",
       "schedule": "7:00 PM–9:00 PM EC/CO/PE · 6:00 PM–8:00 PM MX",
       "prices": {
@@ -982,7 +982,7 @@
       "name": "Diplomado en Marketing Digital con Inteligencia Artificial y Agentes",
       "commercial": "Diplomado en Marketing Digital con Inteligencia Artificial y Agentes",
       "url": "/diplomado-marketing-digital-ia-agentes/",
-      "date": "Consultar la programación vigente en el calendario académico",
+      "date": "Próxima cohorte por confirmar",
       "hours": "60 horas académicas",
       "schedule": "Lun–Jue · 7:00 PM–9:00 PM EC/CO/PE · 6:00 PM–8:00 PM MX",
       "prices": {
@@ -1135,6 +1135,6 @@
     "source": "https://ibero.education/assets/programacion-academica.config.js",
     "calendar": "https://ibero.education/calendario-academico/",
     "timeZone": "America/Guayaquil",
-    "selection": "Primera cohorte confirmada cuya fecha y hora final no haya pasado; sin una siguiente cohorte: por confirmar."
+    "selection": "Inscripción en la próxima cohorte confirmada antes del inicio de su primera sesión. Si no hay otra: Próxima cohorte por confirmar."
   }
 }

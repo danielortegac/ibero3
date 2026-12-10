@@ -8,7 +8,7 @@
 <!-- MEGA SEO PREMIUM OPTIMIZADO (A TOPE)       -->
 <!-- ========================================== -->
 <title>Curso de Agentes IA en España · 50 € | Centro IBEROamericano</title>
-<meta name="description" content="Crea una aplicación con MCP, Codex y Antigravity. España: consulta las próximas cohortes confirmadas. Precio final: 50 €."/>
+<meta name="description" content="Crea una aplicación con MCP, Codex y Antigravity. España. Próxima cohorte por confirmar. Precio final: 50 €." data-ibero-content-template="Crea una aplicación con MCP, Codex y Antigravity. España. [[ibero:agents:summary:long:ES]]. Precio final: 50 €."/>
 <meta name="keywords" content="curso agentes IA España, MCP, Codex, Antigravity, automatización, formación online en español"/>
 <meta content="IBERO" name="author"/>
 <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
@@ -17,13 +17,13 @@
 <meta content="website" property="og:type"/>
 <meta content="IBERO" property="og:site_name"/>
 <meta property="og:title" content="Curso de Agentes IA en España · 50 € | Centro IBEROamericano"/>
-<meta property="og:description" content="Crea una aplicación con MCP, Codex y Antigravity. España: consulta las próximas cohortes confirmadas. Precio final: 50 €."/>
+<meta property="og:description" content="Crea una aplicación con MCP, Codex y Antigravity. España. Próxima cohorte por confirmar. Precio final: 50 €." data-ibero-content-template="Crea una aplicación con MCP, Codex y Antigravity. España. [[ibero:agents:summary:long:ES]]. Precio final: 50 €."/>
 <meta content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;q=88&amp;w=1200&amp;h=630" property="og:image"/>
 <meta property="og:url" content="https://ibero.education/espana/productividad-automatizacion-procesos-ia/"/>
 <!-- Twitter Cards -->
 <meta content="summary_large_image" name="twitter:card"/>
 <meta name="twitter:title" content="Curso de Agentes IA en España · 50 € | Centro IBEROamericano"/>
-<meta name="twitter:description" content="Crea una aplicación con MCP, Codex y Antigravity. España: consulta las próximas cohortes confirmadas. Precio final: 50 €."/>
+<meta name="twitter:description" content="Crea una aplicación con MCP, Codex y Antigravity. España. Próxima cohorte por confirmar. Precio final: 50 €." data-ibero-content-template="Crea una aplicación con MCP, Codex y Antigravity. España. [[ibero:agents:summary:long:ES]]. Precio final: 50 €."/>
 <meta content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;q=88&amp;w=1200&amp;h=630" name="twitter:image"/>
 <!-- Schema.org / Course -->
 
@@ -398,499 +398,7 @@
 <meta content="IBERO, Centro IBEROamericano, Centro Iberoamericano, Iberoamericano, Instituto IBEROamericano, IBERO Education" name="brand-aliases"/>
 <script id="ibero-brand-entity-schema-v13" type="application/ld+json">{"@context":"https://schema.org","@type":["EducationalOrganization","Organization"],"name":"IBERO","alternateName":["Centro IBEROamericano","Centro Iberoamericano","IBERO Education"],"url":"https://ibero.education/","logo":"https://ibero.education/fotos/logos%20ibero/logo%20sin%20fondo%20main%20para%20fondos%20claros.png","description":"Centro privado de formación aplicada en inteligencia artificial, apps, producto digital, marketing digital, docencia, comunicación y negocios digitales para Latinoamérica, España y comunidad latina en Estados Unidos.","areaServed":["Ecuador","México","Colombia","Perú","Costa Rica","Guatemala","El Salvador","Honduras","Panamá","República Dominicana","Puerto Rico","Chile","Argentina","Uruguay","Paraguay","Estados Unidos","Latinoamérica","España","comunidad latina"],"knowsAbout":["inteligencia artificial aplicada","desarrollo de software con IA","apps con IA","producto digital","marketing digital con IA","IA para docentes","oratoria profesional","negocios digitales","vibe coding","MVP con IA"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Programas IBERO de IA aplicada y productos digitales"},"legalName":"Centro IBEROamericano de Educación","sameAs":["https://www.youtube.com/@ia.marketing.negocios","https://www.tiktok.com/@ia.marketing.negocios"]}</script>
 <script src="/assets/programacion-academica.config.js?v=20261003-es-eur50"></script>
-<script id="ibero-programacion-espana">
-/** IBERO — Programación central, selección temporal y sincronización de vistas.
- * Sin escrituras, peticiones de pago ni acceso al registro de certificados.
- * Los datos se leen exclusivamente de programacion-academica.config.js.
- */
-(function () {
-  'use strict';
-  const config = window.IBERO_PROGRAMACION_CONFIG || {};
-  const TIME_ZONE = config.timeZone || 'America/Guayaquil';
-  const OFFSET = config.utcOffset || '-05:00';
-  const PENDING = 'Próxima cohorte por confirmar';
-  const MONTHS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  const SHORT = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-  const programs = config.programs || {};
-  const errors = [];
-  const pad = n => String(n).padStart(2, '0');
-  const title = s => s.charAt(0).toUpperCase() + s.slice(1);
-  const normalize = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const clone = o => JSON.parse(JSON.stringify(o));
-
-  function selectedMarket() {
-    if(document.documentElement.dataset.iberoFixedCountry==='ES')return 'ES';
-    if (window.IBERO_MERCADOS) return window.IBERO_MERCADOS.getCountry();
-    const params=new URLSearchParams(window.location.search||'');
-    const explicit=params.get('pais')||params.get('country');
-    if(explicit) return explicit.toUpperCase();
-    if (/\/espana(?:\/|$)/.test(window.location.pathname)) return 'ES';
-    try {const saved=JSON.parse(localStorage.getItem('ibero.market.v1')||'null');if(saved&&saved.country)return saved.country;}catch(_){}
-    return document.documentElement.dataset.iberoCountry || 'EC';
-  }
-  // Resolve a wall-clock time against IANA rules for its actual session date.
-  function zonedDate(date,time,zone=TIME_ZONE) {
-    const wanted=Date.parse(date+'T'+fullTime(time)+'Z');
-    let result=wanted;
-    for(let i=0;i<3;i++) {
-      const p=localParts(new Date(result),zone);
-      const observed=Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}Z`);
-      const delta=wanted-observed;
-      result+=delta;if(!delta)break;
-    }
-    return new Date(result);
-  }
-  function localParts(reference = new Date(), zone = TIME_ZONE) {
-    // A bare date is interpreted in Ecuador, never in the visitor's timezone.
-    if (typeof reference === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(reference)) reference += 'T00:00:00' + OFFSET;
-    const date = reference instanceof Date ? reference : new Date(reference);
-    return new Intl.DateTimeFormat('en-CA', {
-      timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
-    }).formatToParts(date).reduce((out, p) => {
-      if (p.type !== 'literal') out[p.type] = p.value;
-      return out;
-    }, {});
-  }
-  function todayString(reference) {
-    const p = localParts(reference);
-    return `${p.year}-${p.month}-${p.day}`;
-  }
-  function localStamp(reference, zone=TIME_ZONE) {
-    const p = localParts(reference,zone);
-    return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}`;
-  }
-  function validDate(value) {
-    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-    const d = new Date(value + 'T12:00:00Z');
-    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
-  }
-  function validTime(value) { return typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(value); }
-  function fullTime(value) { return value.length === 5 ? value + ':00' : value; }
-  function dateParts(value) {
-    const [year, month, day] = value.split('-').map(Number);
-    return { year, month, day };
-  }
-  function addDays(value, count) {
-    const date = new Date(value + 'T12:00:00Z');
-    date.setUTCDate(date.getUTCDate() + count);
-    return date.toISOString().slice(0, 10);
-  }
-  function weekday(value) { return new Date(value + 'T12:00:00Z').getUTCDay(); }
-  function weekStart(value) { return addDays(value, -((weekday(value) + 6) % 7)); }
-
-  function getCohorts(key, market=selectedMarket()) {
-    const p = programs[key];
-    if (!p) return [];
-    const regional=p.regionalCohorts && p.regionalCohorts[market];
-    const source = regional || (config.diplomadoAppsAplazado === true && Array.isArray(p.postponedCohorts) ? p.postponedCohorts : p.cohorts);
-    if (!Array.isArray(source)) return [];
-    const seen = new Set();
-    return source.reduce((out, c) => {
-      if (!c || (c.status && c.status !== 'confirmed')) return out;
-      const startTime = c.startTime || p.startTime || '19:00';
-      const endTime = c.endTime || p.endTime || '21:00';
-      const id = c.id || key + '-' + c.start;
-      if (!validDate(c.start) || !validDate(c.end) || !validTime(startTime) || !validTime(endTime) ||
-          c.end + 'T' + fullTime(endTime) <= c.start + 'T' + fullTime(startTime) || seen.has(id)) {
-        const error = 'Cohorte inválida o duplicada: ' + key + '/' + id;
-        if (!errors.includes(error)) errors.push(error);
-        return out;
-      }
-      seen.add(id);
-      out.push({ ...clone(c), id, programId: key, startTime, endTime, timeZone:c.timeZone||TIME_ZONE });
-      return out;
-    }, []).sort((a, b) => a.start.localeCompare(b.start) || a.startTime.localeCompare(b.startTime) || a.id.localeCompare(b.id));
-  }
-  function publicRolloverMode(key) {
-    // La promoción de todos los programas termina al comenzar la primera sesión.
-    // Las clases y consultas de una cohorte concreta siguen en el calendario.
-    return 'startDay';
-  }
-  function isPublicCandidate(key, cohort, reference) {
-    if (!cohort || cohort.registrationClosed === true) return false;
-    return localStamp(reference,cohort.timeZone) < cohort.start+'T'+fullTime(cohort.startTime);
-  }
-  function getPublishedCohort(key, reference) {
-    const cohorts=getCohorts(key);
-    const requested=new URLSearchParams(window.location.search||'').get('cohorte');
-    const chosen=requested && cohorts.find(c=>c.id===requested && isPublicCandidate(key,c,reference));
-    return chosen || cohorts.find(c => isPublicCandidate(key, c, reference)) || null;
-  }
-  function getDisplayedCohort(key, reference) {
-    // Los enlaces comerciales antiguos no fijan una cohorte ya iniciada.
-    // Un evento académico conserva su cohorte mediante getRegistrationState(key, id).
-    return getPublishedCohort(key,reference);
-  }
-  function getStatus(key, reference) {
-    const cohort = getDisplayedCohort(key, reference);
-    if (!cohort) return 'pending';
-    if(localStamp(reference,cohort.timeZone)>=cohort.end+'T'+fullTime(cohort.endTime))return 'ended';
-    return localStamp(reference,cohort.timeZone) >= cohort.start + 'T' + fullTime(cohort.startTime) ? 'active' : 'upcoming';
-  }
-  function hasConfirmedPublicCohort(key, reference) {
-    const c=getDisplayedCohort(key,reference);return !!c&&isPublicCandidate(key,c,reference);
-  }
-  function commercialLabel(key, reference) {
-    return hasConfirmedPublicCohort(key, reference) ? 'Matrículas abiertas' : PENDING;
-  }
-  function formatStart(item, style = 'long') {
-    if (!item) return PENDING;
-    const s = dateParts(item.start);
-    if (style === 'shortTitle') return `${s.day} ${title(SHORT[s.month-1])} ${s.year}`;
-    if (style === 'shortNoYear') return `${s.day} ${title(SHORT[s.month-1])}`;
-    if (style === 'noYear') return `${s.day} de ${MONTHS[s.month-1]}`;
-    if (style === 'weekday') return `${title(new Intl.DateTimeFormat('es-EC',{weekday:'long',timeZone:'UTC'}).format(new Date(item.start+'T12:00:00Z')))} ${s.day} de ${MONTHS[s.month-1]} de ${s.year}`;
-    return `${s.day} de ${MONTHS[s.month-1]} de ${s.year}`;
-  }
-  function formatRange(item, style = 'long') {
-    if (!item) return PENDING;
-    const s = dateParts(item.start), e = dateParts(item.end);
-    const sameMonth = s.year === e.year && s.month === e.month;
-    const sameYear = s.year === e.year;
-    const noYear = ['noYear','noYearDash','shortNoYear','badgeNoYear','compactNoYear','titleNoDe','shortAl'].includes(style);
-    if (item.start === item.end) return formatStart(item, noYear ? 'noYear' : 'long');
-    if (style === 'monthEnd') return `${formatStart(item)} a ${MONTHS[e.month-1]} de ${e.year}`;
-    const short = ['short','badge','shortNoYear','badgeNoYear','shortAl'].includes(style);
-    const cap = ['badge','badgeNoYear','titleNoDe','shortAl'].includes(style);
-    const monthName = m => cap ? title((short ? SHORT : MONTHS)[m-1]) : (short ? SHORT : MONTHS)[m-1];
-    const join = ['dash','short','badge','compact','noYearDash','shortNoYear','badgeNoYear','compactNoYear'].includes(style) ? '–' : ' al ';
-    const de = ['long','dash','noYear','noYearDash'].includes(style) ? ' de ' : ' ';
-    const start = sameMonth ? String(s.day) : `${s.day}${de}${monthName(s.month)}${!sameYear ? ' de '+s.year : ''}`;
-    const end = `${e.day}${de}${monthName(e.month)}${!noYear || !sameYear ? (short || ['compact'].includes(style) ? ' ' : ' de ') + e.year : ''}`;
-    return start + join + end;
-  }
-  function fieldText(key, field = 'range', style = 'long', reference) {
-    const cohort = getDisplayedCohort(key, reference);
-    const state = getStatus(key, reference);
-    const p = programs[key] || {};
-    if (field === 'status') {
-      if (p.type === 'curso') return commercialLabel(key, reference);
-      return state === 'active' ? 'En curso' : state === 'upcoming' ? 'Próxima cohorte' : PENDING;
-    }
-    if (field === 'summary') return cohort ? `${state === 'ended' ? 'Cohorte finalizada · consulta histórica' : state === 'active' ? 'Cohorte en curso · matrícula cerrada' : 'Próxima cohorte'}: ${formatRange(cohort, style)}` : PENDING;
-    if (field === 'schedule') return (cohort && cohort.schedule) || p.schedule || PENDING;
-    if (field === 'scheduleRegional') return (cohort && cohort.scheduleRegional) || p.scheduleRegional || (cohort && cohort.schedule) || p.schedule || PENDING;
-    if (field === 'scheduleEC') return (cohort && cohort.scheduleEC) || p.scheduleEC || (cohort && cohort.schedule) || p.schedule || PENDING;
-    if (field === 'scheduleMX') return (cohort && cohort.scheduleMX) || p.scheduleMX || (cohort && cohort.schedule) || p.schedule || PENDING;
-    if (!cohort) return PENDING;
-    if (field === 'start') return formatStart(cohort, style);
-    if (field === 'end') return formatStart({start:cohort.end}, style);
-    if (field === 'endMonth') { const e = dateParts(cohort.end); return MONTHS[e.month-1] + ' de ' + e.year; }
-    return formatRange(cohort, style);
-  }
-  function renderTemplate(text, reference) {
-    return String(text).replace(/\[\[ibero:([\w]+):([\w]+):([\w]+)\]\]/g,
-      (_, key, field, style) => fieldText(key, field, style, reference));
-  }
-  function programFromValue(value) {
-    const n = normalize(value);
-    // URL aliases are exact path segments. Master/diploma names must precede certificates.
-    for (const key of Object.keys(programs)) {
-      if ((programs[key].aliases || []).some(a => n === a || n.includes('/' + a + '/') || n.endsWith('/' + a))) return key;
-      if (n === normalize(programs[key].name) || n === normalize(programs[key].calendarTitle)) return key;
-    }
-    if (n.includes('master ejecutivo')) return 'master';
-    if (n.includes('diplomado') && n.includes('marketing digital')) return 'marketingDiploma';
-    if (n.includes('diplomado') && (n.includes('aplicaciones') || n.includes('productos digitales'))) return 'appsDiploma';
-    if (n.includes('productividad') && n.includes('automatizacion')) return 'agents';
-    if (n.includes('marketing digital') && (n.includes('certific') || n.includes('inteligencia artificial'))) return 'marketing';
-    if (n.includes('creacion de cursos') || n.includes('diseno y produccion de cursos')) return 'courses';
-    if (n.includes('comunicacion efectiva') || n.includes('oratoria profesional')) return 'communication';
-    if (n.includes('gerentes') || n.includes('gestion gerencial')) return 'managers';
-    return null;
-  }
-  function pageProgramKey() { return programFromValue(window.location ? window.location.pathname.replace(/index\.html$/, '') : ''); }
-
-  function getCalendarEvents() {
-    const events = [];
-    for (const [key, p] of Object.entries(programs)) {
-      for (const c of getCohorts(key)) {
-        const event = {title:(p.calendarTitle || p.name)+(c.market==='ES'?' · España':''), type:p.type, start:c.start, end:c.end,
-          startTime:c.startTime, endTime:c.endTime, timeZone:c.timeZone, market:c.market||null, schedule:c.schedule || p.schedule,
-          desc:p.description || '', link:'https://ibero.education' + p.url + (c.market==='ES'?'?pais=ES&cohorte='+encodeURIComponent(c.id):''), programId:key, cohortId:c.id,
-          weekdays:clone(c.weekdays || p.weekdays || [1,2,3,4]),
-          registrationClosed:c.registrationClosed === true, cohortStart:c.start, cohortEnd:c.end};
-        if (p.type === 'diplomado' || p.type === 'master') {
-          // New cohorts automatically generate weeks from their actual boundaries.
-          const explicit = Array.isArray(c.modules) && c.modules.length ? c.modules : null;
-          let blocks = [];
-          if (explicit) {
-            blocks = explicit.filter(m => validDate(m.start) && validDate(m.end) && m.start >= c.start && m.end <= c.end && m.start <= m.end);
-          } else {
-            for (let monday = weekStart(c.start); monday <= c.end; monday = addDays(monday, 7)) {
-              const days = [];
-              for (let i=0;i<7;i++) {
-                const d = addDays(monday, i);
-                if (d >= c.start && d <= c.end && (p.weekdays || [1,2,3,4]).includes(weekday(d))) days.push(d);
-              }
-              if (days.length) blocks.push({start:days[0], end:days[days.length-1]});
-            }
-          }
-          blocks.forEach((m,i) => events.push({...event,...m,moduleIndex:i,
-            desc:m.desc || (p.moduleDescriptions || [])[i] || (p.type === 'diplomado' ? `Módulo ${i+1}: ` : '') + event.desc}));
-        } else events.push(event);
-        if (p.type === 'master' && !event.registrationClosed) events.push({...event,
-          title:'⚫ Recordatorio de matrícula: '+event.title, type:'inscripcion', relatedType:'master',
-          start:addDays(c.start,-(p.registrationDaysBefore || 28)), end:addDays(c.start,-(p.registrationDaysBefore || 28)),
-          startTime:'00:00',endTime:'23:59:59',schedule:'Inicia el '+formatStart(c,'noYear'),
-          desc:'Recordatorio de matrícula del Máster Ejecutivo. Consulta la convocatoria y sus cupos; este hito no define la apertura de inscripciones.'});
-      }
-    }
-    return events.sort((a,b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
-  }
-
-  // Estado por COHORTE, no solamente por el nombre del programa.
-  // La regla de apertura comercial no se infiere de un recordatorio del calendario.
-  function getRegistrationState(key, cohortId, reference) {
-    const p = programs[key];
-    const c = cohortId ? getCohorts(key).find(item=>item.id===cohortId) : getDisplayedCohort(key,reference);
-    const routeCohort=c && isPublicCandidate(key,c,reference) ? c : getPublishedCohort(key,reference);
-    const routeQuery=routeCohort && routeCohort.market==='ES'?'?pais=ES&cohorte='+encodeURIComponent(routeCohort.id):selectedMarket()==='ES'?'?pais=ES':'';
-    const programUrl = p ? 'https://www.ibero.education' + p.url + routeQuery : 'https://www.ibero.education/registro-y-admisiones/';
-    if (!p || !c) return {state:'pending',canRegister:false,cohort:null,programUrl,label:PENDING};
-    const closed = !isPublicCandidate(key,c,reference);
-    if (closed) return {state:'closed',canRegister:false,cohort:c,programUrl,label:'Matrículas cerradas para esta cohorte'};
-    return {state:'open',canRegister:true,cohort:c,programUrl,label:'Matrículas abiertas'};
-  }
-
-  function eventTimes(event) {
-    const p = programs[event.programId] || {};
-    if (validTime(event.startTime) && validTime(event.endTime)) return [event.startTime,event.endTime];
-    if (validTime(p.startTime) && validTime(p.endTime)) return [p.startTime,p.endTime];
-    // Compatibilidad con sesiones históricas sin campos de hora estructurados.
-    const values=Array.from(String(event.schedule||'').matchAll(/(\d{1,2}):(\d{2})\s*(AM|PM)/gi));
-    if (values.length===2) return values.map(m=>pad((Number(m[1])%12)+(m[3].toUpperCase()==='PM'?12:0))+':'+m[2]);
-    return null; // No exportar horas inventadas si el evento no permite resolverlas.
-  }
-
-  function getEventSessions(event) {
-    if (!event || !validDate(event.start) || !validDate(event.end) || event.end<event.start) return [];
-    if (event.type==='inscripcion' || event.type==='comercial') return [{date:event.start,endDate:addDays(event.end,1),allDay:true}];
-    const times=eventTimes(event);
-    if (!times) return [];
-    const p=programs[event.programId]||{};
-    const days=event.weekdays || p.weekdays || [0,1,2,3,4,5,6];
-    const sessions=[];
-    for (let day=event.start,count=0;day<=event.end && count<2000;day=addDays(day,1),count++) {
-      if (!days.includes(weekday(day))) continue;
-      const endDay=times[1]<=times[0]?addDays(day,1):day;
-      const start=zonedDate(day,times[0],event.timeZone||TIME_ZONE);
-      const end=zonedDate(endDay,times[1],event.timeZone||TIME_ZONE);
-      if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end<=start) continue;
-      sessions.push({date:day,endDate:endDay,startTime:times[0],endTime:times[1],startUTC:start.toISOString(),endUTC:end.toISOString(),allDay:false});
-    }
-    return sessions;
-  }
-
-  // RFC 5545: horas absolutas UTC, fin exclusivo, escape y plegado UTF-8 a 75 octetos.
-  function calendarText(value) { return String(value||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,'); }
-  function foldCalendarLine(value) {
-    const encoder=new TextEncoder();let line='',length=0;const lines=[];
-    for(const ch of String(value)) {
-      const n=encoder.encode(ch).length;
-      if(length+n>75){lines.push(line);line=' ';length=1;}
-      line+=ch;length+=n;
-    }
-    lines.push(line);return lines.join('\r\n');
-  }
-  function buildCalendarICS(event, reference=new Date()) {
-    const sessions=getEventSessions(event);
-    if(!sessions.length) return '';
-    const utc=value=>new Date(value).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
-    const dtstamp=utc(reference);
-    const slug=value=>normalize(value).replace(/[^a-z0-9-]+/g,'-').slice(0,150);
-    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Centro Iberoamericano//Programacion Academica//ES','CALSCALE:GREGORIAN','X-WR-CALNAME:'+calendarText('IBERO · '+event.title)];
-    sessions.forEach(session=>{
-      const kind=session.allDay?'recordatorio':'clase';
-      const uid=slug(event.cohortId||event.programId||event.title)+'-'+session.date+'-'+kind+'@ibero.education';
-      lines.push('BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+dtstamp);
-      if(session.allDay)lines.push('DTSTART;VALUE=DATE:'+session.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+session.endDate.replace(/-/g,''));
-      else lines.push('DTSTART:'+utc(session.startUTC),'DTEND:'+utc(session.endUTC));
-      const description=(event.desc||'')+(session.allDay?'':'\nHorario base: '+session.startTime+'–'+session.endTime+' · '+(event.timeZone||TIME_ZONE))+
-        (event.link?'\nInformación del programa: '+event.link:'')+'\nEl acceso a las clases se consulta en QLASE. Este archivo no confirma ni crea una matrícula.';
-      lines.push('SUMMARY:'+calendarText('IBERO · '+event.title),'DESCRIPTION:'+calendarText(description),'TRANSP:'+(session.allDay?'TRANSPARENT':'OPAQUE'));
-      if(/^https?:\/\//i.test(event.link||''))lines.push('URL:'+event.link);
-      lines.push('END:VEVENT');
-    });
-    lines.push('END:VCALENDAR');return lines.map(foldCalendarLine).join('\r\n')+'\r\n';
-  }
-
-  function eventEndTime(event) {
-    if (event.endTime) return fullTime(event.endTime);
-    if (event.type === 'inscripcion' || event.type === 'comercial') return '23:59:59';
-    if (event.type === 'master') return '22:00:00';
-    if (event.type === 'gratis') return '22:20:00';
-    if (event.type === 'taller' || /9:00 AM/.test(event.schedule || '')) return '13:00:00';
-    return '21:00:00';
-  }
-  function isEventExpired(event, reference) { return localStamp(reference,event.timeZone||TIME_ZONE) >= event.end + 'T' + eventEndTime(event); }
-  function isEventActive(event, reference) {
-    const startTime = event.startTime || (event.type === 'master' || event.type === 'gratis' ? '21:00' : event.type === 'taller' ? '09:00' : '19:00');
-    return !isEventExpired(event, reference) && localStamp(reference,event.timeZone||TIME_ZONE) >= event.start + 'T' + fullTime(startTime);
-  }
-  function getDiplomaApps(reference) {
-    const c = getPublishedCohort('appsDiploma', reference);
-    if (!c) return null;
-    return {...c,modules:getCalendarEvents().filter(e=>e.programId==='appsDiploma' && e.cohortId===c.id && e.type==='diplomado').map(e=>({start:e.start,end:e.end}))};
-  }
-
-  const schemaTemplates = new Map();
-  function hydrateSchema(value, inheritedKey, reference) {
-    if (Array.isArray(value)) return value.map(v=>hydrateSchema(v,inheritedKey,reference));
-    if (typeof value === 'string') return renderTemplate(value,reference);
-    if (!value || typeof value !== 'object') return value;
-    const instance = Array.isArray(value.hasCourseInstance) ? value.hasCourseInstance[0] : value.hasCourseInstance;
-    const key = programFromValue(value.url) || programFromValue(value['@id']) || programFromValue(value.name) ||
-      programFromValue(instance && instance.location && instance.location.url) || inheritedKey;
-    const out = {};
-    Object.entries(value).forEach(([k,v])=> {out[k]=hydrateSchema(v,key,reference);});
-    const type = Array.isArray(value['@type']) ? value['@type'] : [value['@type']];
-    if(type.includes('Offer')&&key&&selectedMarket()==='ES'&&value.priceCurrency==='USD'&&window.IBERO_MERCADOS){
-      const info=window.IBERO_MERCADOS.priceInfo(key,Number(value.price),'ES');
-      if(Number.isFinite(info.value)){out.price=info.value;out.priceCurrency='EUR';out.url=key==='agents'?'https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q':window.IBERO_MERCADOS.consultationLink(key,Number(value.price));}
-    }
-    if (type.includes('Course') && key && programs[key]) {
-      const cohorts = getCohorts(key).filter(c=>isPublicCandidate(key,c,reference));
-      if (!cohorts.length) delete out.hasCourseInstance;
-      else {
-        const old = Array.isArray(value.hasCourseInstance) ? value.hasCourseInstance[0] : value.hasCourseInstance;
-        const template = old || {'@type':'CourseInstance',courseMode:key==='communication'?'onsite':'online',location:{'@type':key==='communication'?'Place':'VirtualLocation',url:'https://ibero.education'+programs[key].url}};
-        const instances = cohorts.map(c=>({...hydrateSchema(template,key,reference),startDate:c.start,endDate:c.end,
-          ...(c.market==='ES'?{'@id':'https://www.ibero.education/productividad-automatizacion-procesos-ia/#'+c.id,
-            name:'Crea Agentes IA · España · '+formatRange(c),
-            startDate:zonedDate(c.start,c.startTime,c.timeZone).toISOString(),endDate:zonedDate(c.end,c.endTime,c.timeZone).toISOString(),
-            courseSchedule:{'@type':'Schedule',scheduleTimezone:c.timeZone,startTime:c.startTime,endTime:c.endTime,repeatFrequency:'P1D',byDay:['Monday','Tuesday','Wednesday','Thursday']},
-            offers:{'@type':'Offer',price:50,priceCurrency:'EUR',url:'https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q',description:'Precio final. Pago único de EUR 50.'}}:{})}));
-        out.hasCourseInstance = instances.length===1 && !Array.isArray(value.hasCourseInstance) ? instances[0] : instances;
-      }
-    }
-    return out;
-  }
-  function findWithin(root, selector) {
-    const found = root.querySelectorAll ? Array.from(root.querySelectorAll(selector)) : [];
-    if (root.matches && root.matches(selector)) found.unshift(root);
-    return found;
-  }
-  function syncBindings(root=document) {
-    if (window.location && /^\/diplomas(?:\/|$)/.test(window.location.pathname)) return;
-    findWithin(root,'[data-ibero-calendar]').forEach(el=>{
-      const all=Object.keys(programs).flatMap(k=>getCohorts(k)).filter(c=>localStamp()<c.end+'T'+fullTime(c.endTime));
-      const last=all.reduce((end,c)=>c.end>end?c.end:end,todayString());
-      const e=dateParts(last);
-      const text=el.getAttribute('data-ibero-calendar')==='year' ? todayString().slice(0,4) :
-        all.length ? 'Programación vigente hasta '+MONTHS[e.month-1]+' de '+e.year : 'Próximas cohortes por confirmar';
-      if(el.textContent!==text) el.textContent=text;
-    });
-    findWithin(root,'[data-ibero-date]').forEach(el=>{
-      if (el.closest('.chat-msg-user,.chat-bubble-user,[data-ibero-ignore]')) return;
-      const key=el.getAttribute('data-ibero-date');
-      const field=el.getAttribute('data-ibero-field')||'range';
-      const localSchedule=el.hasAttribute('data-ibero-local-schedule')||['schedule','scheduleRegional'].includes(field);
-      const text=localSchedule&&window.IBERO_MERCADOS?window.IBERO_MERCADOS.scheduleText(key):fieldText(key,field,el.getAttribute('data-ibero-format')||'long');
-      if (el.textContent!==text) el.textContent=text;
-      const state=getStatus(key);
-      if (el.getAttribute('data-ibero-state')!==state) el.setAttribute('data-ibero-state',state);
-    });
-    // Estado comercial: solo hay "Matrículas abiertas" cuando existe una próxima cohorte confirmada.
-    // El rollover público ocurre al inicio de la primera sesión de cada programa, por lo que la tarjeta salta
-    // a la siguiente cohorte o queda en "Próxima cohorte por confirmar" sin invitar a pagar.
-    findWithin(root,'[data-ibero-commercial-status]').forEach(el=>{
-      const key=el.getAttribute('data-ibero-commercial-status');
-      const open=hasConfirmedPublicCohort(key);
-      const text=open ? 'Matrículas Abiertas' : PENDING;
-      if(el.textContent.trim()!==text) {
-        const dot=el.querySelector('[data-ibero-commercial-dot]');
-        if(dot) {
-          Array.from(el.childNodes).filter(n=>n!==dot).forEach(n=>n.remove());
-          el.appendChild(document.createTextNode(text));
-        } else el.textContent=text;
-      }
-      el.setAttribute('data-ibero-commercial-state',open?'open':'pending');
-      const dot=el.querySelector('[data-ibero-commercial-dot]');
-      if(dot) dot.hidden=!open;
-    });
-    findWithin(root,'[data-ibero-registration]').forEach(el=>{
-      const key=el.getAttribute('data-ibero-registration');
-      const open=hasConfirmedPublicCohort(key)&&el.dataset.iberoEsPaymentHidden!=='true';
-      el.hidden=!open;
-      // `hidden` can lose the cascade against utility display classes such as `flex`.
-      // Force the commercial CTA off when there is no confirmed public cohort.
-      if(!open) el.style.setProperty('display','none','important');
-      else el.style.removeProperty('display');
-      el.setAttribute('aria-hidden',open?'false':'true');
-      if(!open) el.setAttribute('tabindex','-1');
-      else if(el.getAttribute('tabindex')==='-1') el.removeAttribute('tabindex');
-    });
-    findWithin(root,'[data-ibero-content-template]').forEach(el=>{
-      const text=renderTemplate(el.getAttribute('data-ibero-content-template'));
-      const attr=el.getAttribute('data-ibero-content-attribute') || 'content';
-      if (attr==='textContent') {if(el.textContent!==text) el.textContent=text;}
-      else if(el.getAttribute(attr)!==text) el.setAttribute(attr,text);
-    });
-    findWithin(root,'script[type="application/ld+json"]').forEach(el=>{
-      if (!schemaTemplates.has(el)) {
-        try {schemaTemplates.set(el,JSON.parse(el.getAttribute('data-ibero-json-template')||el.textContent));}
-        catch (_) {return;}
-      }
-      const text=JSON.stringify(hydrateSchema(schemaTemplates.get(el),null));
-      if (el.textContent!==text) el.textContent=text;
-    });
-  }
-  function refreshPublishedDates(root=document) { syncBindings(root); }
-  let fingerprint = '';
-  function refresh() {
-    const next = todayString() + '|'+selectedMarket()+'|'+window.location.search+'|' + Object.keys(programs).map(k=>{
-      const c=getPublishedCohort(k);
-      return k+':'+(c?c.id:'pending')+':'+getStatus(k);
-    }).join('|') + '|' + getCalendarEvents().filter(e=>!isEventExpired(e)).map(e=>e.start+e.cohortId).join(',');
-    if (next === fingerprint) return;
-    fingerprint = next;
-    syncBindings(document);
-    window.dispatchEvent(new CustomEvent('ibero:programacion-actualizada',{detail:{today:todayString()}}));
-  }
-  const API = Object.freeze({
-    version:config.version,timeZone:TIME_ZONE,isDiplomadoAppsAplazado:config.diplomadoAppsAplazado===true,
-    todayString,localStamp,getCohorts,getPublishedCohort,getDisplayedCohort,getStatus,hasConfirmedPublicCohort,commercialLabel,publicRolloverMode,isPublicCandidate,formatRange,formatStart,fieldText,renderTemplate,
-    programFromValue,pageProgramKey,getCalendarEvents,getDiplomaApps,addDays,weekStart,isEventExpired,isEventActive,
-    getRegistrationState,getEventSessions,buildCalendarICS,zonedDate,selectedMarket,
-    refreshPublishedDates,refresh,getConfigurationErrors:()=>errors.slice(),getProgramKeys:()=>Object.keys(programs),
-    getProgram:key=>programs[key]?clone(programs[key]):null
-  });
-  window.IBERO_PROGRAMACION = API;
-  function guardRegistration(event) {
-    const target=event.target && event.target.closest && event.target.closest('[data-ibero-registration]');
-    if(!target)return;
-    const open=hasConfirmedPublicCohort(target.getAttribute('data-ibero-registration')) && target.dataset.iberoEsPaymentHidden!=='true';
-    syncBindings(target);
-    if(!open){event.preventDefault();event.stopImmediatePropagation();}
-  }
-  function start() {
-    syncBindings(document); refresh();
-    if (document.body && typeof MutationObserver !== 'undefined') {
-      const observer = new MutationObserver(mutations=>{
-        mutations.forEach(m=>m.addedNodes.forEach(n=>{
-          if (n.nodeType===1) syncBindings(n);
-        }));
-        for(const el of schemaTemplates.keys()) if(!el.isConnected) schemaTemplates.delete(el);
-      });
-      observer.observe(document.body,{childList:true,subtree:true});
-    }
-    // Time-based recheck also covers a tab left open at the end of a cohort.
-    window.setInterval(refresh,1000);
-    window.addEventListener('ibero:pais-actualizado',refresh);
-    window.addEventListener('focus',refresh);
-    window.addEventListener('pageshow',refresh);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh();});
-    // Revalidar también antes de navegar o ejecutar un handler de pago, entre dos ticks.
-    document.addEventListener('click',guardRegistration,true);
-    document.addEventListener('auxclick',guardRegistration,true);
-    window.addEventListener('beforeprint',()=>{refresh();syncBindings(document);});
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
-  else start();
-})();
-</script>
+<script src="/assets/programacion-academica.js?v=20261209-admisiones"></script>
 
 <style id="ibero-plan-integrado-style">
 /* IBERO: estilos aislados del plan de estudios; no afectan CTA ni otras secciones. */
@@ -1090,7 +598,8 @@
 @media(max-width:479px){.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody,.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody tr,.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody th:first-child,.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody td{display:block;width:auto}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody th{padding-bottom:5px}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody td{padding-top:5px}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody td:nth-child(2)::before{content:"Semestral"}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody td:nth-child(3)::before{content:"Mensual · 6 meses"}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-prices-scroll tbody td::before{display:block;text-align:left;font-size:10px;color:var(--market-muted);font-weight:500;margin-bottom:2px}.ibero-all-prices[data-ibero-price-columns="3"] .ibero-table-currency{display:inline}}
 @media(prefers-reduced-motion:reduce){.ibero-all-prices>summary::after{transition:none}}
 </style>
-<link rel="alternate" hreflang="es-ES" href="https://ibero.education/espana/productividad-automatizacion-procesos-ia/"/><link rel="alternate" hreflang="es" href="https://ibero.education/productividad-automatizacion-procesos-ia/"/><link rel="alternate" hreflang="x-default" href="https://ibero.education/productividad-automatizacion-procesos-ia/"/><script type="application/ld+json" id="ibero-curso-espana">{"@context":"https://schema.org","@type":"Course","@id":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/#curso","url":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/","name":"Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · España","description":"Crea una aplicación con MCP, Codex y Antigravity. España: [[ibero:agents:summary:long]]. Horario de la cohorte: [[ibero:agents:schedule:long]]. Precio final: 50 €.","inLanguage":"es","timeRequired":"PT12H","provider":{"@type":"EducationalOrganization","name":"Centro IBEROamericano","url":"https://ibero.education/"},"hasCourseInstance":[{"@type":"CourseInstance","@id":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/#agents-es-2026-10-19","name":"Agentes IA · España · 2026-10-19","courseMode":"online","inLanguage":"es","startDate":"2026-10-19T19:00:00+02:00","endDate":"2026-10-22T21:00:00+02:00","location":{"@type":"VirtualLocation","url":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/"},"courseSchedule":{"@type":"Schedule","scheduleTimezone":"Europe/Madrid","startTime":"19:00","endTime":"21:00","repeatFrequency":"P1D","byDay":["Monday","Tuesday","Wednesday","Thursday"]},"offers":{"@type":"Offer","price":50,"priceCurrency":"EUR","url":"https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q","description":"Precio final de la certificación Agentes IA para España. Pago único en EUR."}},{"@type":"CourseInstance","@id":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/#agents-es-2026-11-09","name":"Agentes IA · España · 2026-11-09","courseMode":"online","inLanguage":"es","startDate":"2026-11-09T19:00:00+01:00","endDate":"2026-11-12T21:00:00+01:00","location":{"@type":"VirtualLocation","url":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/"},"courseSchedule":{"@type":"Schedule","scheduleTimezone":"Europe/Madrid","startTime":"19:00","endTime":"21:00","repeatFrequency":"P1D","byDay":["Monday","Tuesday","Wednesday","Thursday"]},"offers":{"@type":"Offer","price":50,"priceCurrency":"EUR","url":"https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q","description":"Precio final de la certificación Agentes IA para España. Pago único en EUR."}}],"offers":{"@type":"Offer","price":50,"priceCurrency":"EUR","url":"https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q","description":"Precio final de la certificación Agentes IA para España. Pago único en EUR."},"dateModified":"2026-10-03"}</script><script type="application/ld+json" id="ibero-breadcrumb-espana">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ibero.education/"},{"@type":"ListItem","position":2,"name":"España","item":"https://ibero.education/espana/"},{"@type":"ListItem","position":3,"name":"Agentes IA","item":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/"}]}</script><script type="application/ld+json" id="ibero-faq-espana">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuándo son las clases de Agentes IA para España?","acceptedAnswer":{"@type":"Answer","text":"Programación vigente: [[ibero:agents:range:long]]. Son cuatro sesiones de lunes a jueves. Horario: [[ibero:agents:schedule:long]]."}},{"@type":"Question","name":"¿Cambia la hora de clase por el horario de invierno?","acceptedAnswer":{"@type":"Answer","text":"No cambia la hora local de las clases: 19:00–21:00 Madrid y 18:00–20:00 Canarias. En octubre equivale a 17:00–19:00 UTC; en noviembre, a 18:00–20:00 UTC. Cada edición tiene su calendario propio."}},{"@type":"Question","name":"¿Cuánto cuesta y en qué moneda pago?","acceptedAnswer":{"@type":"Answer","text":"El precio final de esta certificación para España es 50 €, en un pago único en EUR mediante el enlace PayPal aprobado. Consulta el precio y la forma de pago de cada programa en Admisiones."}},{"@type":"Question","name":"¿Qué incluye la matrícula y qué gastos van aparte?","acceptedAnswer":{"@type":"Answer","text":"Incluye la formación de 12 horas, los 48 materiales académicos de consulta y el certificado digital verificable al cumplir los criterios. Las suscripciones de herramientas, los consumos de API y los servicios de terceros dependen del proveedor y del proyecto; no están incluidos en la matrícula."}},{"@type":"Question","name":"¿La formación es presencial en España?","acceptedAnswer":{"@type":"Answer","text":"La modalidad es online y en vivo. Participas desde tu equipo con conexión a Internet; esta convocatoria no ofrece una sede presencial en España."}},{"@type":"Question","name":"¿El certificado es un título oficial español?","acceptedAnswer":{"@type":"Answer","text":"Es una certificación privada de formación aplicada del Centro IBEROamericano. No se presenta como título oficial universitario ni como habilitación profesional regulada en España."}},{"@type":"Question","name":"¿Necesito saber programar?","acceptedAnswer":{"@type":"Answer","text":"No se requiere experiencia previa. Se trabaja con Codex y Antigravity, instrucciones estructuradas, archivos, pruebas y conceptos técnicos básicos. Necesitas un proyecto propio y acceso autorizado a las cuentas y servicios de la práctica; sus cuotas y costos dependen de cada proveedor."}},{"@type":"Question","name":"¿Solo sirve para negocios?","acceptedAnswer":{"@type":"Answer","text":"No. Puedes automatizar investigación, educación, marketing, ventas, administración, operaciones, consultoría, contenido y tareas profesionales repetitivas."}},{"@type":"Question","name":"¿Qué papel tienen Codex y Antigravity?","acceptedAnswer":{"@type":"Answer","text":"Codex permite construir una aplicación local, crear o adaptar una habilidad y dirigir agentes en el navegador. Antigravity IDE y Antigravity 2.0 permiten construir otro proyecto nuevo y complementario, también con agentes en el navegador, formulario, acceso y Firebase. Conservas ambos desarrollos y los reúnes en tu sistema final."}},{"@type":"Question","name":"¿Qué construyo al final?","acceptedAnswer":{"@type":"Answer","text":"Una página, sitio o sistema personalizado que reúna y demuestre los dos proyectos, agentes, habilidades, conexiones y automatizaciones. Los días 1–3 entregas MP4 o PNG/JPG; el día 4, solo una URL pública. Formularios, usuarios, datos, IA y correo se aplican según lo que necesite tu proyecto; no se exige que el docente se registre ni una entrega adicional."}}]}</script></head>
+<link rel="alternate" hreflang="es-ES" href="https://ibero.education/espana/productividad-automatizacion-procesos-ia/"/><link rel="alternate" hreflang="es" href="https://ibero.education/productividad-automatizacion-procesos-ia/"/><link rel="alternate" hreflang="x-default" href="https://ibero.education/productividad-automatizacion-procesos-ia/"/><script type="application/ld+json" id="ibero-curso-espana" data-ibero-json-template="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;Course&quot;,&quot;@id&quot;:&quot;https://ibero.education/espana/productividad-automatizacion-procesos-ia/#curso&quot;,&quot;url&quot;:&quot;https://ibero.education/espana/productividad-automatizacion-procesos-ia/&quot;,&quot;name&quot;:&quot;Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · España&quot;,&quot;description&quot;:&quot;Crea una aplicación con MCP, Codex y Antigravity. España: [[ibero:agents:summary:long]]. Horario de la cohorte: [[ibero:agents:schedule:long]]. Precio final: 50 €.&quot;,&quot;inLanguage&quot;:&quot;es&quot;,&quot;timeRequired&quot;:&quot;PT12H&quot;,&quot;provider&quot;:{&quot;@type&quot;:&quot;EducationalOrganization&quot;,&quot;name&quot;:&quot;Centro IBEROamericano&quot;,&quot;url&quot;:&quot;https://ibero.education/&quot;},&quot;hasCourseInstance&quot;:[{&quot;@type&quot;:&quot;CourseInstance&quot;,&quot;@id&quot;:&quot;https://ibero.education/espana/productividad-automatizacion-procesos-ia/#agents-es-2026-10-19&quot;,&quot;name&quot;:&quot;Agentes IA · España · 2026-10-19&quot;,&quot;courseMode&quot;:&quot;online&quot;,&quot;inLanguage&quot;:&quot;es&quot;,&quot;startDate&quot;:&quot;2026-10-19T19:00:00+02:00&quot;,&quot;endDate&quot;:&quot;2026-10-22T21:00:00+02:00&quot;,&quot;location&quot;:{&quot;@type&quot;:&quot;VirtualLocation&quot;,&quot;url&quot;:&quot;https://ibero.education/espana/productividad-automatizacion-procesos-ia/&quot;},&quot;courseSchedule&quot;:{&quot;@type&quot;:&quot;Schedule&quot;,&quot;scheduleTimezone&quot;:&quot;Europe/Madrid&quot;,&quot;startTime&quot;:&quot;19:00&quot;,&quot;endTime&quot;:&quot;21:00&quot;,&quot;repeatFrequency&quot;:&quot;P1D&quot;,&quot;byDay&quot;:[&quot;Monday&quot;,&quot;Tuesday&quot;,&quot;Wednesday&quot;,&quot;Thursday&quot;]},&quot;offers&quot;:{&quot;@type&quot;:&quot;Offer&quot;,&quot;price&quot;:50,&quot;priceCurrency&quot;:&quot;EUR&quot;,&quot;url&quot;:&quot;https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q&quot;,&quot;description&quot;:&quot;Precio final de la certificación Agentes IA para España. Pago único en EUR.&quot;}},{&quot;@type&quot;:&quot;CourseInstance&quot;,&quot;@id&quot;:&quot;https://ibero.education/espana/productividad-automatizacion-procesos-ia/#agents-es-2026-11-09&quot;,&quot;name&quot;:&quot;Agentes IA · España · 2026-11-09&quot;,&quot;courseMode&quot;:&quot;online&quot;,&quot;inLanguage&quot;:&quot;es&quot;,&quot;startDate&quot;:&quot;2026-11-09T19:00:00+01:00&quot;,&quot;endDate&quot;:&quot;2026-11-12T21:00:00+01:00&quot;,&quot;location&quot;:{&quot;@type&quot;:&quot;VirtualLocation&quot;,&quot;url&quot;:&quot;https://ibero.education/espana/productividad-automatizacion-procesos-ia/&quot;},&quot;courseSchedule&quot;:{&quot;@type&quot;:&quot;Schedule&quot;,&quot;scheduleTimezone&quot;:&quot;Europe/Madrid&quot;,&quot;startTime&quot;:&quot;19:00&quot;,&quot;endTime&quot;:&quot;21:00&quot;,&quot;repeatFrequency&quot;:&quot;P1D&quot;,&quot;byDay&quot;:[&quot;Monday&quot;,&quot;Tuesday&quot;,&quot;Wednesday&quot;,&quot;Thursday&quot;]},&quot;offers&quot;:{&quot;@type&quot;:&quot;Offer&quot;,&quot;price&quot;:50,&quot;priceCurrency&quot;:&quot;EUR&quot;,&quot;url&quot;:&quot;https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q&quot;,&quot;description&quot;:&quot;Precio final de la certificación Agentes IA para España. Pago único en EUR.&quot;}}],&quot;dateModified&quot;:&quot;2026-10-03&quot;}">{"@context":"https://schema.org","@type":"Course","@id":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/#curso","url":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/","name":"Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial · España","description":"Crea una aplicación con MCP, Codex y Antigravity. España: Próxima cohorte por confirmar. Horario de la cohorte: 19:00–21:00 Madrid · 18:00–20:00 Canarias. Precio final: 50 €.","inLanguage":"es","timeRequired":"PT12H","provider":{"@type":"EducationalOrganization","name":"Centro IBEROamericano","url":"https://ibero.education/"},"hasCourseInstance":[{"@type":"CourseInstance","@id":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/#agents-es-2026-10-19","name":"Agentes IA · España · 2026-10-19","courseMode":"online","inLanguage":"es","startDate":"2026-10-19T19:00:00+02:00","endDate":"2026-10-22T21:00:00+02:00","location":{"@type":"VirtualLocation","url":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/"},"courseSchedule":{"@type":"Schedule","scheduleTimezone":"Europe/Madrid","startTime":"19:00","endTime":"21:00","repeatFrequency":"P1D","byDay":["Monday","Tuesday","Wednesday","Thursday"]},"offers":{"@type":"Offer","price":50,"priceCurrency":"EUR","url":"https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q","description":"Precio final de la certificación Agentes IA para España. Pago único en EUR."}},{"@type":"CourseInstance","@id":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/#agents-es-2026-11-09","name":"Agentes IA · España · 2026-11-09","courseMode":"online","inLanguage":"es","startDate":"2026-11-09T19:00:00+01:00","endDate":"2026-11-12T21:00:00+01:00","location":{"@type":"VirtualLocation","url":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/"},"courseSchedule":{"@type":"Schedule","scheduleTimezone":"Europe/Madrid","startTime":"19:00","endTime":"21:00","repeatFrequency":"P1D","byDay":["Monday","Tuesday","Wednesday","Thursday"]},"offers":{"@type":"Offer","price":50,"priceCurrency":"EUR","url":"https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q","description":"Precio final de la certificación Agentes IA para España. Pago único en EUR."}}],"dateModified":"2026-10-03"}</script><script type="application/ld+json" id="ibero-breadcrumb-espana">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ibero.education/"},{"@type":"ListItem","position":2,"name":"España","item":"https://ibero.education/espana/"},{"@type":"ListItem","position":3,"name":"Agentes IA","item":"https://ibero.education/espana/productividad-automatizacion-procesos-ia/"}]}</script><script type="application/ld+json" id="ibero-faq-espana" data-ibero-json-template="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;FAQPage&quot;,&quot;mainEntity&quot;:[{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;¿Cuándo son las clases de Agentes IA para España?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;Programación vigente: [[ibero:agents:range:long]]. Son cuatro sesiones de lunes a jueves. Horario: [[ibero:agents:schedule:long]].&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;¿Cambia la hora de clase por el horario de invierno?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;No cambia la hora local de las clases: 19:00–21:00 Madrid y 18:00–20:00 Canarias. En octubre equivale a 17:00–19:00 UTC; en noviembre, a 18:00–20:00 UTC. Cada edición tiene su calendario propio.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;¿Cuánto cuesta y en qué moneda pago?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;El precio final de esta certificación para España es 50 €, en un pago único en EUR mediante el enlace PayPal aprobado. Consulta el precio y la forma de pago de cada programa en Admisiones.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;¿Qué incluye la matrícula y qué gastos van aparte?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;Incluye la formación de 12 horas, los 48 materiales académicos de consulta y el certificado digital verificable al cumplir los criterios. Las suscripciones de herramientas, los consumos de API y los servicios de terceros dependen del proveedor y del proyecto; no están incluidos en la matrícula.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;¿La formación es presencial en España?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;La modalidad es online y en vivo. Participas desde tu equipo con conexión a Internet; esta convocatoria no ofrece una sede presencial en España.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;¿El certificado es un título oficial español?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;Es una certificación privada de formación aplicada del Centro IBEROamericano. No se presenta como título oficial universitario ni como habilitación profesional regulada en España.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;¿Necesito saber programar?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;No se requiere experiencia previa. Se trabaja con Codex y Antigravity, instrucciones estructuradas, archivos, pruebas y conceptos técnicos básicos. Necesitas un proyecto propio y acceso autorizado a las cuentas y servicios de la práctica; sus cuotas y costos dependen de cada proveedor.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;¿Solo sirve para negocios?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;No. Puedes automatizar investigación, educación, marketing, ventas, administración, operaciones, consultoría, contenido y tareas profesionales repetitivas.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;¿Qué papel tienen Codex y Antigravity?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;Codex permite construir una aplicación local, crear o adaptar una habilidad y dirigir agentes en el navegador. Antigravity IDE y Antigravity 2.0 permiten construir otro proyecto nuevo y complementario, también con agentes en el navegador, formulario, acceso y Firebase. Conservas ambos desarrollos y los reúnes en tu sistema final.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;¿Qué construyo al final?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;Una página, sitio o sistema personalizado que reúna y demuestre los dos proyectos, agentes, habilidades, conexiones y automatizaciones. Los días 1–3 entregas MP4 o PNG/JPG; el día 4, solo una URL pública. Formularios, usuarios, datos, IA y correo se aplican según lo que necesite tu proyecto; no se exige que el docente se registre ni una entrega adicional.&quot;}}]}">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuándo son las clases de Agentes IA para España?","acceptedAnswer":{"@type":"Answer","text":"Programación vigente: Próxima cohorte por confirmar. Son cuatro sesiones de lunes a jueves. Horario: 19:00–21:00 Madrid · 18:00–20:00 Canarias."}},{"@type":"Question","name":"¿Cambia la hora de clase por el horario de invierno?","acceptedAnswer":{"@type":"Answer","text":"No cambia la hora local de las clases: 19:00–21:00 Madrid y 18:00–20:00 Canarias. En octubre equivale a 17:00–19:00 UTC; en noviembre, a 18:00–20:00 UTC. Cada edición tiene su calendario propio."}},{"@type":"Question","name":"¿Cuánto cuesta y en qué moneda pago?","acceptedAnswer":{"@type":"Answer","text":"El precio final de esta certificación para España es 50 €, en un pago único en EUR mediante el enlace PayPal aprobado. Consulta el precio y la forma de pago de cada programa en Admisiones."}},{"@type":"Question","name":"¿Qué incluye la matrícula y qué gastos van aparte?","acceptedAnswer":{"@type":"Answer","text":"Incluye la formación de 12 horas, los 48 materiales académicos de consulta y el certificado digital verificable al cumplir los criterios. Las suscripciones de herramientas, los consumos de API y los servicios de terceros dependen del proveedor y del proyecto; no están incluidos en la matrícula."}},{"@type":"Question","name":"¿La formación es presencial en España?","acceptedAnswer":{"@type":"Answer","text":"La modalidad es online y en vivo. Participas desde tu equipo con conexión a Internet; esta convocatoria no ofrece una sede presencial en España."}},{"@type":"Question","name":"¿El certificado es un título oficial español?","acceptedAnswer":{"@type":"Answer","text":"Es una certificación privada de formación aplicada del Centro IBEROamericano. No se presenta como título oficial universitario ni como habilitación profesional regulada en España."}},{"@type":"Question","name":"¿Necesito saber programar?","acceptedAnswer":{"@type":"Answer","text":"No se requiere experiencia previa. Se trabaja con Codex y Antigravity, instrucciones estructuradas, archivos, pruebas y conceptos técnicos básicos. Necesitas un proyecto propio y acceso autorizado a las cuentas y servicios de la práctica; sus cuotas y costos dependen de cada proveedor."}},{"@type":"Question","name":"¿Solo sirve para negocios?","acceptedAnswer":{"@type":"Answer","text":"No. Puedes automatizar investigación, educación, marketing, ventas, administración, operaciones, consultoría, contenido y tareas profesionales repetitivas."}},{"@type":"Question","name":"¿Qué papel tienen Codex y Antigravity?","acceptedAnswer":{"@type":"Answer","text":"Codex permite construir una aplicación local, crear o adaptar una habilidad y dirigir agentes en el navegador. Antigravity IDE y Antigravity 2.0 permiten construir otro proyecto nuevo y complementario, también con agentes en el navegador, formulario, acceso y Firebase. Conservas ambos desarrollos y los reúnes en tu sistema final."}},{"@type":"Question","name":"¿Qué construyo al final?","acceptedAnswer":{"@type":"Answer","text":"Una página, sitio o sistema personalizado que reúna y demuestre los dos proyectos, agentes, habilidades, conexiones y automatizaciones. Los días 1–3 entregas MP4 o PNG/JPG; el día 4, solo una URL pública. Formularios, usuarios, datos, IA y correo se aplican según lo que necesite tu proyecto; no se exige que el docente se registre ni una entrega adicional."}}]}</script><style>[data-ibero-registration][inert],#ecuador-bank-transfer-block[inert]{display:none!important}</style>
+</head>
 <body class="bg-theme-dark text-zinc-300 font-sans antialiased overflow-x-hidden selection:bg-theme-accent selection:text-theme-dark pt-[136px] md:pt-[144px]">
 <!-- BOTONES FLOTANTES Y CHATBOT -->
 <button aria-label="Volver arriba" class="w-10 h-10 bg-zinc-800 border border-zinc-600 shadow-md text-white rounded-full flex items-center justify-center hover:bg-zinc-700 transition-all group" id="scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">
@@ -1209,7 +718,7 @@
 <a class="text-[11px] md:text-[13px] font-bold text-zinc-600 hover:text-ibero-dark transition-colors whitespace-nowrap" href="#inversion">
         Inversión
        </a>
-<a class="hidden xl:flex bg-black text-white px-5 py-2.5 rounded-lg text-[13px] font-bold hover:bg-zinc-800 border border-zinc-700 shadow-lg hover:shadow-xl transition-all items-center gap-2 shrink-0 group" href="https://ibero.education/registro-y-admisiones/" target="_blank">
+<a class="hidden xl:flex bg-black text-white px-5 py-2.5 rounded-lg text-[13px] font-bold hover:bg-zinc-800 border border-zinc-700 shadow-lg hover:shadow-xl transition-all items-center gap-2 shrink-0 group" data-registration-href="https://ibero.education/registro-y-admisiones/" target="_blank" data-ibero-registration="agents" inert hidden>
 <span>
          Asegurar Cupo
         </span>
@@ -1385,7 +894,7 @@
 </nav>
 <!-- HERO SECTION: FULL PROGRAM -->
 <section class="relative pt-8 pb-20 lg:pt-14 lg:pb-28 overflow-hidden bg-theme-dark min-h-[85vh] flex items-center border-b border-zinc-900/50">
-<div class="absolute inset-0 z-0 overflow-hidden"><video autoplay="" class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-24" loop="" muted="" playsinline="" preload="auto"><source src="https://raw.githubusercontent.com/danielortegac/CENTRO-IBEROAMERICANO/284767d23c4cd5793b419e4625bb7707aa42b4f4/fotos/AI_Business_Education_Hero_Video.mp4" type="video/mp4"/></video><div class="absolute inset-0 bg-zinc-950/62"></div><div class="absolute inset-0 bg-gradient-to-br from-zinc-950/95 via-[#071018]/84 to-zinc-950/96"></div><div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(217,70,239,0.18),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(34,211,238,0.12),transparent_26%)]"></div></div><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"><div class="max-w-5xl"><p class="text-[10px] uppercase tracking-[.18em] font-black text-fuchsia-300 mb-4">Certificación intensiva IBERO · España · 50 € finales</p><nav aria-label="Ruta de navegación" class="max-w-7xl mx-auto px-5 py-4 text-xs text-zinc-300"><ol class="flex flex-wrap gap-2"><li><a class="underline underline-offset-4" href="/">Inicio</a><span aria-hidden="true" class="ml-2">/</span></li><li><a class="underline underline-offset-4" href="/espana/">España</a><span aria-hidden="true" class="ml-2">/</span></li><li><span aria-current="page">Agentes IA</span></li></ol></nav><h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-[.98]">Crea Agentes de IA<br/><span class="text-fuchsia-300">desde España.</span></h1><p class="mt-6 text-lg text-zinc-300 max-w-4xl leading-relaxed">Conecta aplicaciones mediante MCP, crea un proyecto local con Codex y otro nuevo con Antigravity, y dirige agentes que trabajen por ti en el navegador. Publica una página, sitio o sistema personalizado que integre ambos desarrollos. No se requiere experiencia previa en programación; se trabaja con instrucciones, archivos y pruebas.</p><div class="mt-7 flex flex-wrap gap-2 text-xs"><span class="rounded-full border border-white/10 bg-white/5 px-4 py-2"><span data-ibero-date=agents data-ibero-field=range data-ibero-format=badge>19–22 Oct 2026</span></span><span class="rounded-full border border-white/10 bg-white/5 px-4 py-2">12 horas</span><span class="rounded-full border border-white/10 bg-white/5 px-4 py-2"><span data-ibero-local-schedule="agents">19:00–21:00 Madrid · 18:00–20:00 Canarias</span></span></div><div class="mt-8 flex flex-wrap gap-3"><a data-ibero-registration="agents" class="rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black px-6 py-3" href="#inversion">Inscribirme</a><a class="rounded-xl border border-white/20 bg-white/5 text-white font-black px-6 py-3" href="#temario">Ver temario</a><a aria-label="Descargar brochure en PDF" class="ibero-brochure-btn rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 text-white font-black px-6 py-3 text-center inline-flex items-center justify-center gap-2" data-brochure-program="agentes" href="https://www.ibero.education/recursos/historial/brochure-agentes-productividad-automatizacion-ia-cfac3d3995b52aa1.pdf" rel="noopener" target="_blank" data-ibero-brochure-key="agents" data-ibero-brochure-general="https://www.ibero.education/recursos/historial/brochure-agentes-productividad-automatizacion-ia-cfac3d3995b52aa1.pdf" data-ibero-brochure-es="https://www.ibero.education/recursos/historial/brochure-agentes-productividad-automatizacion-ia-cfac3d3995b52aa1.pdf"><i class="fa-solid fa-file-pdf"></i><span>Descargar BROCHURE EN PDF</span></a></div></div></div>
+<div class="absolute inset-0 z-0 overflow-hidden"><video autoplay="" class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-24" loop="" muted="" playsinline="" preload="auto"><source src="https://raw.githubusercontent.com/danielortegac/CENTRO-IBEROAMERICANO/284767d23c4cd5793b419e4625bb7707aa42b4f4/fotos/AI_Business_Education_Hero_Video.mp4" type="video/mp4"/></video><div class="absolute inset-0 bg-zinc-950/62"></div><div class="absolute inset-0 bg-gradient-to-br from-zinc-950/95 via-[#071018]/84 to-zinc-950/96"></div><div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(217,70,239,0.18),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(34,211,238,0.12),transparent_26%)]"></div></div><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"><div class="max-w-5xl"><p class="text-[10px] uppercase tracking-[.18em] font-black text-fuchsia-300 mb-4">Certificación intensiva IBERO · España · 50 € finales</p><nav aria-label="Ruta de navegación" class="max-w-7xl mx-auto px-5 py-4 text-xs text-zinc-300"><ol class="flex flex-wrap gap-2"><li><a class="underline underline-offset-4" href="/">Inicio</a><span aria-hidden="true" class="ml-2">/</span></li><li><a class="underline underline-offset-4" href="/espana/">España</a><span aria-hidden="true" class="ml-2">/</span></li><li><span aria-current="page">Agentes IA</span></li></ol></nav><h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-[.98]">Crea Agentes de IA<br/><span class="text-fuchsia-300">desde España.</span></h1><p class="mt-6 text-lg text-zinc-300 max-w-4xl leading-relaxed">Conecta aplicaciones mediante MCP, crea un proyecto local con Codex y otro nuevo con Antigravity, y dirige agentes que trabajen por ti en el navegador. Publica una página, sitio o sistema personalizado que integre ambos desarrollos. No se requiere experiencia previa en programación; se trabaja con instrucciones, archivos y pruebas.</p><div class="mt-7 flex flex-wrap gap-2 text-xs"><span class="rounded-full border border-white/10 bg-white/5 px-4 py-2"><span data-ibero-date=agents data-ibero-field=range data-ibero-format=badge>Próxima cohorte por confirmar</span></span><span class="rounded-full border border-white/10 bg-white/5 px-4 py-2">12 horas</span><span class="rounded-full border border-white/10 bg-white/5 px-4 py-2"><span data-ibero-local-schedule="agents">19:00–21:00 Madrid · 18:00–20:00 Canarias</span></span></div><div class="mt-8 flex flex-wrap gap-3"><a data-ibero-registration="agents" class="rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black px-6 py-3" data-registration-href="#inversion" inert hidden>Inscribirme</a><a class="rounded-xl border border-white/20 bg-white/5 text-white font-black px-6 py-3" href="#temario">Ver temario</a><a aria-label="Descargar brochure en PDF" class="ibero-brochure-btn rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 text-white font-black px-6 py-3 text-center inline-flex items-center justify-center gap-2" data-brochure-program="agentes" href="https://www.ibero.education/recursos/historial/brochure-agentes-productividad-automatizacion-ia-cfac3d3995b52aa1.pdf" rel="noopener" target="_blank" data-ibero-brochure-key="agents" data-ibero-brochure-general="https://www.ibero.education/recursos/historial/brochure-agentes-productividad-automatizacion-ia-cfac3d3995b52aa1.pdf" data-ibero-brochure-es="https://www.ibero.education/recursos/historial/brochure-agentes-productividad-automatizacion-ia-cfac3d3995b52aa1.pdf"><i class="fa-solid fa-file-pdf"></i><span>Descargar BROCHURE EN PDF</span></a></div></div></div>
 </section>
 <!-- PRESENTACIÓN COMPLETA -->
 <!-- IBERO AGENTIC CLARITY STRIP V1 -->
@@ -1780,7 +1289,8 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-10"><h2 class="text-3xl sm:text-5xl font-black text-white">¿Qué sigue después de esta certificación?</h2><p class="mt-4 max-w-4xl mx-auto text-zinc-300">Al completar y comprobar las prácticas, publicas una página, sitio o sistema adaptado a tu actividad con tus proyectos, agentes y automatizaciones. Luego puedes profundizar según tu objetivo: producto digital, marketing con agentes de IA o dirección avanzada.</p></div><div class="grid md:grid-cols-3 gap-4"><a class="rounded-2xl border border-white/10 bg-white/5 p-5 hover:border-fuchsia-400" href="/diplomado-desarrollo-aplicaciones-productos-digitales-ia/"><strong class="text-white">Diplomado de Apps con IA</strong><p class="text-xs text-zinc-400 mt-2">Construye productos y aplicaciones con agentes.</p></a><a class="rounded-2xl border border-white/10 bg-white/5 p-5 hover:border-fuchsia-400" href="/diplomado-marketing-digital-inteligencia-artificial-agentes/"><strong class="text-white">Diplomado de Marketing Digital con IA y Agentes</strong><p class="text-xs text-zinc-400 mt-2">Aplica agentes a demanda, contenido, ventas, pauta y crecimiento.</p></a><a class="rounded-2xl border border-white/10 bg-white/5 p-5 hover:border-fuchsia-400" href="/master-ejecutivo-inteligencia-artificial-direccion-productos-digitales/"><strong class="text-white">Máster Ejecutivo</strong><p class="text-xs text-zinc-400 mt-2">Profundiza en dirección, producto, agentes y ejecución.</p></a></div></div>
 </section>
 <!-- PLANES Y PRECIOS (INVERSIÓN CON VIDEO) -->
-<section class="py-20 lg:py-28 bg-[#050505] border-t border-zinc-900" id="inversion"><div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-10 items-center"><div><p class="text-xs font-black uppercase tracking-widest text-cyan-300">Inscripción España</p><h2 class="mt-4 text-4xl sm:text-5xl font-black text-white">Una edición.<br/>Un precio final.</h2><p class="mt-6 text-zinc-300 leading-relaxed">Consulta las próximas cohortes confirmadas y elige la edición disponible. El precio corresponde a esta certificación de Agentes IA para España; no se aplica a otros cursos, diplomados o másteres.</p><ul class="mt-6 space-y-3 text-zinc-300"><li>4 sesiones online · 8 horas en vivo + 4 de práctica.</li><li>48 materiales: 44 PDF y 4 ZIP de habilidades.</li><li>23 habilidades, 108 términos y 56 tarjetas de repaso.</li><li>Certificado digital verificable al cumplir los criterios académicos.</li></ul><p class="mt-5 text-sm text-zinc-400">Las suscripciones, API y servicios de terceros dependen de cada proveedor y del proyecto. Sus consumos no están incluidos en los 50 € de matrícula.</p></div><div class="rounded-[2rem] border border-cyan-400/40 bg-gradient-to-b from-[#111] to-[#0a0a0a] p-8 sm:p-10 text-center shadow-2xl"><p class="text-xs uppercase tracking-widest text-cyan-300 font-black">España · EUR</p><p class="mt-5 text-6xl sm:text-7xl font-black text-cyan-300">50 €</p><p class="mt-3 text-white font-bold">Precio final · Pago único en euros</p><a href="https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q" rel="noopener" target="_blank" class="mt-8 flex justify-center rounded-xl bg-cyan-400 hover:bg-cyan-300 px-5 py-4 text-zinc-950 font-black" data-ibero-registration="agents">Pagar 50 € con PayPal o tarjeta</a><a href="/registro-y-admisiones/?pais=ES#inversion" class="mt-4 block text-sm text-zinc-300 underline underline-offset-4">Elegir cohorte y revisar la inscripción</a><p class="mt-5 text-xs text-zinc-400 leading-relaxed">Después del pago, envía el comprobante a admisiones para su validación y acceso a QLASE.</p><p class="mt-6 text-sm text-zinc-400">¿Buscas otro país? <a class="text-white underline" href="/productividad-automatizacion-procesos-ia/?pais=INTL#inversion">Consultar otras ediciones</a></p></div></div></section>
+<section class="py-20 lg:py-28 bg-[#050505] border-t border-zinc-900" id="inversion"><div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-10 items-center"><div><p class="text-xs font-black uppercase tracking-widest text-cyan-300">Inscripción España</p><h2 class="mt-4 text-4xl sm:text-5xl font-black text-white">Una edición.<br/>Un precio final.</h2><p class="mt-6 text-zinc-300 leading-relaxed">Consulta las próximas cohortes confirmadas y elige la edición disponible. El precio corresponde a esta certificación de Agentes IA para España; no se aplica a otros cursos, diplomados o másteres.</p><ul class="mt-6 space-y-3 text-zinc-300"><li>4 sesiones online · 8 horas en vivo + 4 de práctica.</li><li>48 materiales: 44 PDF y 4 ZIP de habilidades.</li><li>23 habilidades, 108 términos y 56 tarjetas de repaso.</li><li>Certificado digital verificable al cumplir los criterios académicos.</li></ul><p class="mt-5 text-sm text-zinc-400">Las suscripciones, API y servicios de terceros dependen de cada proveedor y del proyecto. Sus consumos no están incluidos en los 50 € de matrícula.</p></div><div class="rounded-[2rem] border border-cyan-400/40 bg-gradient-to-b from-[#111] to-[#0a0a0a] p-8 sm:p-10 text-center shadow-2xl"><p class="text-xs uppercase tracking-widest text-cyan-300 font-black">España · EUR</p><p class="mt-5 text-6xl sm:text-7xl font-black text-cyan-300">50 €</p><p class="mt-3 text-white font-bold">Precio final · Pago único en euros</p><p class="text-sm font-semibold" data-registration-note="agents">Próxima cohorte por confirmar</p>
+<a data-registration-href="https://www.paypal.com/ncp/payment/CEG8W8MVU3R9Q" rel="noopener" target="_blank" class="mt-8 flex justify-center rounded-xl bg-cyan-400 hover:bg-cyan-300 px-5 py-4 text-zinc-950 font-black" data-ibero-registration="agents" inert hidden>Pagar 50 € con PayPal o tarjeta</a><a data-registration-href="/registro-y-admisiones/?pais=ES#inversion" class="mt-4 block text-sm text-zinc-300 underline underline-offset-4" data-ibero-registration="agents" inert hidden>Elegir cohorte y revisar la inscripción</a><p class="mt-5 text-xs text-zinc-400 leading-relaxed">Después del pago, envía el comprobante a admisiones para su validación y acceso a QLASE.</p><p class="mt-6 text-sm text-zinc-400">¿Buscas otro país? <a class="text-white underline" href="/productividad-automatizacion-procesos-ia/?pais=INTL#inversion">Consultar otras ediciones</a></p></div></div></section>
 <!-- TESTIMONIOS (VOCES QUE INSPIRAN) - REDISEÑO MARQUESINA INFINITA -->
 <section class="py-16 lg:py-24 bg-[#0a0512] border-t border-zinc-900 relative overflow-hidden">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-10"><p class="text-[10px] uppercase tracking-[.18em] font-black text-fuchsia-300">Resultados profesionales</p><h2 class="text-3xl sm:text-5xl font-black text-white">Resultados que debes poder demostrar.</h2></div><div class="grid md:grid-cols-4 gap-3"><div class="rounded-2xl border border-white/10 bg-white/5 p-5"><strong class="text-white">Conexión MCP comprobada</strong><p class="text-xs text-zinc-400 mt-2">Consulta útil a una aplicación autorizada y comprobación en la fuente.</p></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5"><strong class="text-white">Primera app y habilidad</strong><p class="text-xs text-zinc-400 mt-2">Codex construye la app y una habilidad creada o adaptada, con pruebas.</p></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5"><strong class="text-white">Formulario, login y datos</strong><p class="text-xs text-zinc-400 mt-2">Un proyecto nuevo con Antigravity y Firebase complementa el desarrollo local de Codex.</p></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5"><strong class="text-white">URL pública de tu sistema</strong><p class="text-xs text-zinc-400 mt-2">Página, sitio o sistema personalizado que integra y demuestra ambos proyectos, agentes y automatizaciones.</p></div></div></div>
@@ -1995,7 +1505,7 @@
 </div>
 <div class="flex flex-col md:flex-row justify-between items-center text-[10px] sm:text-xs pt-6 pb-24 md:pb-4 md:px-16 border-t border-zinc-900/50">
 <p class="text-zinc-500 mb-4 md:mb-0 text-center">
-      © 2026 Centro IBEROamericano (IBERO). Todos los derechos reservados.
+      © <span data-ibero-copyright>2026</span> Centro IBEROamericano (IBERO). Todos los derechos reservados.
      </p>
 <div class="flex flex-col items-center md:items-end gap-1.5 text-center md:text-right">
 <p class="text-zinc-500">
@@ -2042,7 +1552,7 @@
     const botKnowledge = [
       {"keys": ["gemma", "ollama", "benchmark", "glosario", "tarjetas", "materiales", "recursos", "grok bot", "muse", "dots"], "text": "El programa incluye 48 materiales (44 PDF y 4 ZIP), 108 términos de glosario, 56 tarjetas de repaso, 8 actividades interactivas y 5 quizzes. Benchmarks, contexto y costos de API, Gemma 4 con Ollama, y las guías de Grok Bot, Muse y Dots son apoyos complementarios opcionales. Se conserva una entrega por día y las 23 habilidades con sus 23 documentos generadores; no se añaden obligaciones."},
       {"keys": ["extensión", "extension", "shivo", "openai api", "herramientas", "catálogo", "catalogo"], "text": "El catálogo de esta página reúne 28 herramientas. Incluye ChatGPT para Chrome y Edge, la extensión Shivo de GOATIFY, el creador de formularios con IA de GOATIFY y OpenAI API. Son accesos distintos: las extensiones requieren compatibilidad y permisos; la API tiene consumo y facturación independientes de ChatGPT. Consulta los enlaces oficiales y las condiciones de cada herramienta en el catálogo de esta página. Su uso depende del proyecto y de la cuenta; no se exige conectarlas todas."},
-      { keys: ['agente', 'agentes', 'automatizar', 'automatizacion', 'codex', 'antigravity'], text: `Esta certificación de 4 sesiones y 12 horas conecta aplicaciones con MCP, construye un proyecto local con Codex y otro nuevo con Antigravity, y trabaja con agentes en el navegador. Ambos desarrollos se reúnen en una página, sitio o sistema personalizado. Hay una entrega por día: MP4 o PNG/JPG los días 1–3 y una única URL pública el día 4.` },{"keys": ["curso", "certificacion", "agentes"], "text": "La Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial tiene 4 sesiones y 12 horas: 8 en vivo y 4 de práctica. Construyes dos proyectos complementarios y los integras con tus agentes y automatizaciones en un sistema propio."}, {"keys": ["precio", "costo", "valor"], "text": "Consulta tu país en la sección de inversión para ver el precio oficial. Pago único. Aceptamos todas las tarjetas de crédito o débito."}, {"keys": ["fecha", "horario", "cuando"], "text": "Programación: <span data-ibero-date=agents data-ibero-field=summary data-ibero-format=long>Próxima cohorte: 19 al 22 de octubre de 2026</span>. Horario: consulta el horario local de tu país en el selector del programa."}, {"keys": ["temario", "contenido", "aprender"], "text": "La malla tiene cuatro sesiones: 1) conectar aplicaciones con MCP y comprobar la consulta; 2) crear un proyecto local, una habilidad y trabajar con agentes en el navegador con Codex; 3) construir otro proyecto nuevo con Antigravity IDE y Antigravity 2.0, navegador, formulario, acceso y Firebase; 4) publicar un sitio o sistema personalizado que reúna y demuestre los dos proyectos, agentes, habilidades, conexiones y automatizaciones. Cada sesión incluye una hora de práctica fuera de clase."}, {"keys": ["proyecto", "entregable"], "text": "El proyecto final es una página, sitio o sistema personalizado que reúne y demuestra ambos proyectos, agentes, habilidades, conexiones y automatizaciones. En el día 4 se entrega una única URL pública. Formularios, usuarios, datos, IA y correo se aplican según las necesidades del proyecto; no se exige que el docente se registre ni un archivo adicional."}, {"keys": ["herramientas", "codex", "antigravity", "goatify"], "text": "El catálogo conserva 28 herramientas. Las principales son Codex, Antigravity IDE, Antigravity 2.0, Firebase, Google AI Studio y OpenAI API. QLASE y Microsoft Teams acompañan el curso. Codex y Antigravity permiten construir dos proyectos complementarios y dirigir agentes en el navegador. El ecosistema se aplica según el proyecto; no se exige conectar todas sus herramientas. La disponibilidad y los costos dependen de cada cuenta."}, {"keys": ["pago", "inscripcion", "tarjeta", "transferencia"], "text": "<strong>Métodos de pago:</strong><br>1. Tarjetas de crédito o débito <a href=\"https://www.paypal.com/ncp/payment/EY623WTCVXXNJ\" data-paypal-general=\"https://www.paypal.com/ncp/payment/EY623WTCVXXNJ\" data-paypal-mx=\"https://www.paypal.com/ncp/payment/3Q2BWVL3EK2AW\" target=\"_blank\" class=\"text-cyan-400 underline\">AQUÍ</a>.<br>2. Transferencia: <strong>Banco Bolivariano</strong><br>Cuenta corriente: 501 5025433<br>RUC: 1793199203001<br>A nombre de: CENTRO IBEROAMERICANO."}];
+      { keys: ['agente', 'agentes', 'automatizar', 'automatizacion', 'codex', 'antigravity'], text: `Esta certificación de 4 sesiones y 12 horas conecta aplicaciones con MCP, construye un proyecto local con Codex y otro nuevo con Antigravity, y trabaja con agentes en el navegador. Ambos desarrollos se reúnen en una página, sitio o sistema personalizado. Hay una entrega por día: MP4 o PNG/JPG los días 1–3 y una única URL pública el día 4.` },{"keys": ["curso", "certificacion", "agentes"], "text": "La Certificación en Productividad y Automatización de Procesos con Inteligencia Artificial tiene 4 sesiones y 12 horas: 8 en vivo y 4 de práctica. Construyes dos proyectos complementarios y los integras con tus agentes y automatizaciones en un sistema propio."}, {"keys": ["precio", "costo", "valor"], "text": "Consulta tu país en la sección de inversión para ver el precio oficial. Pago único. Aceptamos todas las tarjetas de crédito o débito."}, {"keys": ["fecha", "horario", "cuando"], "text": "Programación: <span data-ibero-date=agents data-ibero-field=summary data-ibero-format=long>Próxima cohorte por confirmar</span>. Horario: consulta el horario local de tu país en el selector del programa."}, {"keys": ["temario", "contenido", "aprender"], "text": "La malla tiene cuatro sesiones: 1) conectar aplicaciones con MCP y comprobar la consulta; 2) crear un proyecto local, una habilidad y trabajar con agentes en el navegador con Codex; 3) construir otro proyecto nuevo con Antigravity IDE y Antigravity 2.0, navegador, formulario, acceso y Firebase; 4) publicar un sitio o sistema personalizado que reúna y demuestre los dos proyectos, agentes, habilidades, conexiones y automatizaciones. Cada sesión incluye una hora de práctica fuera de clase."}, {"keys": ["proyecto", "entregable"], "text": "El proyecto final es una página, sitio o sistema personalizado que reúne y demuestra ambos proyectos, agentes, habilidades, conexiones y automatizaciones. En el día 4 se entrega una única URL pública. Formularios, usuarios, datos, IA y correo se aplican según las necesidades del proyecto; no se exige que el docente se registre ni un archivo adicional."}, {"keys": ["herramientas", "codex", "antigravity", "goatify"], "text": "El catálogo conserva 28 herramientas. Las principales son Codex, Antigravity IDE, Antigravity 2.0, Firebase, Google AI Studio y OpenAI API. QLASE y Microsoft Teams acompañan el curso. Codex y Antigravity permiten construir dos proyectos complementarios y dirigir agentes en el navegador. El ecosistema se aplica según el proyecto; no se exige conectar todas sus herramientas. La disponibilidad y los costos dependen de cada cuenta."}, {"keys": ["pago", "inscripcion", "tarjeta", "transferencia"], "text": "<strong>Métodos de pago:</strong><br>1. Tarjetas de crédito o débito <a href=\"https://www.paypal.com/ncp/payment/EY623WTCVXXNJ\" data-paypal-general=\"https://www.paypal.com/ncp/payment/EY623WTCVXXNJ\" data-paypal-mx=\"https://www.paypal.com/ncp/payment/3Q2BWVL3EK2AW\" target=\"_blank\" class=\"text-cyan-400 underline\">AQUÍ</a>.<br>2. Transferencia: <strong>Banco Bolivariano</strong><br>Cuenta corriente: 501 5025433<br>RUC: 1793199203001<br>A nombre de: CENTRO IBEROAMERICANO."}];
 
     function toggleChatbot(e) {
       if(e) e.stopPropagation();
@@ -3218,6 +2728,7 @@ window.IBERO_MERCADOS_CONFIG = {
     const url=new URL(value,document.baseURI);
     if(!isInternalPageURL(url))return url;
     if(['ibero.education','www.ibero.education'].includes(location.hostname)){const current=new URL(location.href);url.protocol=current.protocol;url.host=current.host;}
+    if(url.pathname==='/productividad-automatizacion-procesos-ia/' && url.searchParams.get('pais')==='INTL')return url;
     const targetCountry=country;
     const targetZone=zone;
     const slug=url.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'').split('/').pop();
@@ -3339,6 +2850,15 @@ window.IBERO_MERCADOS_CONFIG = {
     }
   }
   function apply(code, origin, requestedZone) {
+    if(origin==='manual' && validCode(code) && code!=='ES'){
+      const destination=new URL('/productividad-automatizacion-procesos-ia/',location.origin);
+      destination.searchParams.set('pais',code);
+      if(requestedZone)destination.searchParams.set('zona',requestedZone);
+      destination.hash=location.hash;
+      location.assign(destination.href);
+      return;
+    }
+    code='ES';
     const previousCountry=country;
     country=validCode(code)||C.defaultCountry;
     zone=chooseZone(country,requestedZone);source=origin||'manual';
@@ -3359,7 +2879,7 @@ window.IBERO_MERCADOS_CONFIG = {
     const dates=api.fieldText(key,'summary','long');
     const hours=scheduleText(key);
     const link=routeURL(p.url,key).pathname+routeURL(p.url,key).search+'#inversion';
-    return '<strong>'+esc(p.name)+'</strong>'+price+'<br>'+esc(dates)+'<br>'+esc(hours)+'<br><a href="'+esc(link)+'">Consultar programa y matrícula</a>';
+    return '<strong>'+esc(p.name)+'</strong>'+price+'<br>'+esc(dates)+'<br>'+esc(hours)+'<br><a href="'+esc(link)+'">Ver programa</a>';
   }
   function localizeProgramAnswer(html,program) {
     if(country!=='ES'||!C.programBases[program])return html;
@@ -3380,8 +2900,8 @@ window.IBERO_MERCADOS_CONFIG = {
       if(/pago|pagar|tarjeta|transferencia|inscripcion|matricula/.test(q))return 'Elige el programa y el país en <a href="'+esc(routeURL('/registro-y-admisiones/').pathname+routeURL('/registro-y-admisiones/').search)+'#inversion">Registro y Admisiones</a> para consultar el medio de pago autorizado.'+(country==='EC'?' Ecuador también tiene la alternativa bancaria publicada en esa página.':'');
       return '';
     }
-    const payment=/pago|pagar|paypal|inscripcion|inscrib|matricula|tarjeta|transferencia/.test(q);
-    if(key==='agents'&&country==='ES'&&payment&&!window.IBERO_PROGRAMACION.getRegistrationState(key).canRegister)return programSummary(key,false)+'<br>Inscripción no disponible para esta cohorte. Consulta la próxima convocatoria en Admisiones antes de realizar un pago.';
+    const payment=/pago|pagar|paypal|inscripcion|inscrib|matricula|tarjeta|transferencia|western|reservar/.test(q);
+    if(payment && !window.IBERO_PROGRAMACION?.getRegistrationState(key).canRegister)return programSummary(key,true) || 'Próxima cohorte por confirmar.';
     if(key==='agents'&&country==='ES'&&payment)return '<strong>Agentes IA para España: 50 € finales, pago único en EUR.</strong><br><a href="'+esc(M.ES.agentsPayment.url)+'">Pagar 50 € con PayPal o tarjeta</a><br>'+esc(scheduleText(key))+'<br>'+esc(window.IBERO_PROGRAMACION.fieldText(key,'summary','long'))+'<br>No hay una transferencia bancaria española publicada. Después del pago, envía el comprobante a admisiones; la matrícula se confirma tras su validación.';
     if(key==='agents'&&/espana|madrid|canarias/.test(q)){
       const api=window.IBERO_PROGRAMACION;
@@ -3406,18 +2926,8 @@ window.IBERO_MERCADOS_CONFIG = {
   const API={version:C.version,refresh:refresh,apply:(c,z)=>apply(c,'manual',z),getCountry:()=>country,getZone:()=>zone,priceInfo:priceInfo,priceText:priceText,scheduleText:scheduleText,syncLinks:syncLinks,paymentLink:paymentLink,consultationLink:consultationLink,localizeProgramAnswer:localizeProgramAnswer,renderCalendar:renderCalendar,routeURL:routeURL,regionalCohort:regionalCohort,chatAnswer:chatAnswer,catalogAnswer:catalogAnswer,programSummary:programSummary,programFrom:programFrom};
   window.IBERO_MERCADOS=Object.freeze(API);window.iberoSyncPaymentLinks=syncLinks;
   function boot() {
-    const campaignCountry=validCode(root.dataset.iberoFixedCountry);
-    delete root.dataset.iberoFixedCountry;
-    if(entryType==='reload')clearSaved();
-    const saved=entryType==='reload'?null:readSaved();const params=new URLSearchParams(location.search);const specified=entryType==='reload'?'':validCode(params.get('pais'))||validCode(params.get('country'));
-    const tz=browserZone();
-    if(entryType==='reload')apply(fromTimezone(tz),'timezone',tz);
-    else if(entryType==='back_forward'&&saved)apply(saved.country,'session',saved.zone);
-    else if(specified)apply(specified,'url',params.get('zona'));
-    else if(saved)apply(saved.country,'session',saved.zone);
-    else if(campaignCountry)apply(campaignCountry,'path',params.get('zona'));
-    else if(fromPath())apply(fromPath(),'path',params.get('zona'));
-    else apply(fromTimezone(tz),'timezone',tz);
+    const params=new URLSearchParams(location.search);
+    apply('ES','path',params.get('zona'));
     document.addEventListener('change',e=>{
       if(e.target.matches('[data-ibero-market-select]'))apply(e.target.value,'manual');
       if(e.target.matches('[data-ibero-zone-select]'))apply(country,'manual',e.target.value);
@@ -3444,6 +2954,7 @@ document.addEventListener('click', function (event) {
   }
 });
 </script>
+<script defer src="/assets/copyright.js"></script>
 </body>
 </html>
 

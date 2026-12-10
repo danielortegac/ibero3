@@ -558,7 +558,7 @@
     const dates=api.fieldText(key,'summary','long');
     const hours=scheduleText(key);
     const link=routeURL(p.url,key).pathname+routeURL(p.url,key).search+'#inversion';
-    return '<strong>'+esc(p.name)+'</strong>'+price+'<br>'+esc(dates)+'<br>'+esc(hours)+'<br><a href="'+esc(link)+'">Consultar programa y matrícula</a>';
+    return '<strong>'+esc(p.name)+'</strong>'+price+'<br>'+esc(dates)+'<br>'+esc(hours)+'<br><a href="'+esc(link)+'">Ver programa</a>';
   }
   function localizeProgramAnswer(html,program) {
     if(country!=='ES'||!C.programBases[program])return html;
@@ -579,8 +579,8 @@
       if(/pago|pagar|tarjeta|transferencia|inscripcion|matricula/.test(q))return 'Elige el programa y el país en <a href="'+esc(routeURL('/registro-y-admisiones/').pathname+routeURL('/registro-y-admisiones/').search)+'#inversion">Registro y Admisiones</a> para consultar el medio de pago autorizado.'+(country==='EC'?' Ecuador también tiene la alternativa bancaria publicada en esa página.':'');
       return '';
     }
-    const payment=/pago|pagar|paypal|inscripcion|inscrib|matricula|tarjeta|transferencia/.test(q);
-    if(key==='agents'&&payment&&window.IBERO_PROGRAMACION&&!window.IBERO_PROGRAMACION.getRegistrationState(key).canRegister)return programSummary(key,false)+'<br>Consulta esta convocatoria en <a href="/registro-y-admisiones/#inversion">Admisiones</a> antes de realizar un pago.';
+    const payment=/pago|pagar|paypal|inscripcion|inscrib|matricula|tarjeta|transferencia|western|reservar/.test(q);
+    if(payment && !window.IBERO_PROGRAMACION?.getRegistrationState(key).canRegister)return programSummary(key,true) || 'Próxima cohorte por confirmar.';
     if(key==='agents'&&country==='ES'&&payment)return '<strong>Agentes IA para España: 50 € finales, pago único en EUR.</strong><br><a href="'+esc(M.ES.agentsPayment.url)+'">Pagar 50 € con PayPal o tarjeta</a><br>'+esc(scheduleText(key))+'<br>'+esc(window.IBERO_PROGRAMACION.fieldText(key,'summary','long'))+'<br>No hay una transferencia bancaria española publicada. Después del pago, envía el comprobante a admisiones; la matrícula se confirma tras su validación.';
     if(key==='agents'&&/espana|madrid|canarias/.test(q)){
       const api=window.IBERO_PROGRAMACION;

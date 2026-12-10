@@ -165,12 +165,13 @@
 
   <footer>
     <div class="wrap foot"><div><img class="foot-logo" src="../fotos/svg/ibero-logo-black-redE.svg" alt="Centro Iberoamericano de Educación"><p>Centro Iberoamericano de Educación · Formación profesional aplicada, gestión académica y actualización para un entorno impulsado por inteligencia artificial.</p></div><nav class="links" aria-label="Enlaces institucionales"><a href="https://www.ibero.education/" target="_blank" rel="noopener">Sitio institucional</a><a href="https://qlase.goatify.app/" target="_blank" rel="noopener">QLASE</a><a href="https://www.ibero.education/diplomas/" target="_blank" rel="noopener">Verificar credenciales</a><a href="https://www.instagram.com/centro.iberoamericano/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/ibero.education/" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/centro-iberoamericano/" target="_blank" rel="noopener">LinkedIn</a></nav></div>
-    <div class="wrap fine"><span>© 2026 Centro Iberoamericano de Educación.</span><span>Admisiones: programas@ibero.education · WhatsApp +1 915 285 4778</span></div>
+    <div class="wrap fine"><span>© <span data-ibero-copyright>2026</span> Centro Iberoamericano de Educación.</span><span>Admisiones: programas@ibero.education · WhatsApp +1 915 285 4778</span></div>
   </footer>
 
   <dialog id="viewer" aria-label="Vista ampliada de la guía"><button class="close" type="button" aria-label="Cerrar">×</button><div class="dialog-inner"><img src="" alt="Captura ampliada"></div></dialog>
   <script>
     (()=>{const dialog=document.getElementById('viewer');const img=dialog.querySelector('img');document.querySelectorAll('[data-zoom]').forEach(btn=>btn.addEventListener('click',()=>{img.src=btn.dataset.zoom;dialog.showModal();}));dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.open)dialog.close();});})();
   </script>
+<script defer src="/assets/copyright.js"></script>
 </body>
 </html>
